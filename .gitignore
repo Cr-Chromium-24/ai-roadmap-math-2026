@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.wav
+*.mp4
+*.ffmeta
+build/
+.venv/
+.DS_Store

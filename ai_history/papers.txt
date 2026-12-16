@@ -1,0 +1,15 @@
+attention_p1 https://arxiv.org/pdf/1706.03762v1
+gpt3_p1 https://arxiv.org/pdf/2005.14165v1
+bert_p1 https://arxiv.org/pdf/1810.04805
+gan_p1 https://arxiv.org/pdf/1406.2661
+resnet_p1 https://arxiv.org/pdf/1512.03385
+alexnet_p1 https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
+world_models_p1 https://arxiv.org/pdf/1803.10122
+ldm_samples https://arxiv.org/pdf/2112.10752v1
+gpt4o_card_p1 https://arxiv.org/pdf/2410.21276
+openai_five_p1 https://arxiv.org/pdf/1912.06680
+deepseek_r1_p1 https://arxiv.org/pdf/2501.12948
+erdos_p1 https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-proof.pdf
+gpt4_exams https://arxiv.org/pdf/2303.08774
+turing2025_fig2 https://arxiv.org/pdf/2503.23674
+ten_advances_p1 https://cdn.openai.com/pdf/ten-proofs-oai.pdf

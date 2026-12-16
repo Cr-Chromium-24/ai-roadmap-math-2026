@@ -1,0 +1,47 @@
+jan	阶乘整除问题的 Lean 证明讲解	https://arxiv.org/abs/2601.07421
+wiki	埃尔德什题库的 AI 贡献记录	https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems
+notable	题库选出的代表性案例	https://github.com/teorth/erdosproblems/wiki/Notable-cases-of-AI-contributions-to-Erd%C5%91s-problems
+aletheia	Google DeepMind 数学研究报告	https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/
+apr	本原集与冯·曼戈尔特链	https://arxiv.org/abs/2605.00301
+unit	单位距离反例与外部数学家评注	https://openai.com/index/model-disproves-discrete-geometry-conjecture/
+fp2	First Proof 第二轮与评阅材料	https://1stproof.org/second-batch.html
+fp3	First Proof 第三轮及两轮对比	https://1stproof.org/third-batch-press-release.html
+jac	陶哲轩对雅可比猜想三维反例的解析	https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/
+crypto	密码分析报告的适用范围	https://www.anthropic.com/research/discovering-cryptographic-weaknesses
+ten	OpenAI 十项成果与证明	https://openai.com/index/ten-advances-in-mathematics/
+ari	临界线零点比例的新下界	https://www.anthropic.com/research/riemann-zeta
+flt	费马大定理的机器检验	https://www.anthropic.com/research/formalizing-fermats-last-theorem
+ns	带光滑外力的 NS 证明与同期研究说明	https://openai.com/index/navier-stokes-solution/
+clay	克雷数学研究所 9 月 11 日公告	https://www.claymath.org/news/navier-stokes-announcement/
+oct	首批 722 份手稿的目录	https://github.com/openai/math/blob/adc7f124/CONTENTS.md
+oct7	撤回三份手稿后的 719 份目录	https://github.com/openai/math/blob/30148886/CONTENTS.md
+history	数学手稿的发布、更新与撤回记录	https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/history.md
+ams	Anthropic 发布的形式化数学项目	https://github.com/anthropics/formal-math/tree/6bb031d7
+rh	MIT 的 Andrew Sutherland 记录原始证明的独立检查	https://math.mit.edu/~drew/grh/
+nature	《自然》11 月 20 日对两份黎曼证明消息的报道	https://www.nature.com/articles/d41586-026-03812-7
+short	11 月 25 日精简证明的独立检查	https://math.mit.edu/~drew/shortgrh/
+claims	12 月 7 日公布的 41 条 Lean 命题与独立检查	https://math.mit.edu/~drew/alpoge-anon-claude/
+tao	陶哲轩对不变子空间问题的讲解	https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/
+vsch	沙努尔猜想及其推论的核查记录	https://math.mit.edu/~drew/schanuel/
+vabc	abc 猜想核查记录	https://math.mit.edu/~drew/abc/
+vbeal	比尔猜想与费马大定理核查记录	https://math.mit.edu/~drew/beal/
+google	Google 模型与接口公告	https://ai.google.dev/gemini-api/docs/changelog
+ds	DeepSeek 更新日志	https://api-docs.deepseek.com/updates/
+oa	OpenAI 新闻索引	https://openai.com/news/rss.xml
+claude	Claude Fable 与 Mythos 5.2	https://www.anthropic.com/claude-fable-and-mythos-5-2
+code	AlphaProof Code	https://deepmind.google/blog/introducing-alphaproof-code/
+black	黑洞物理的两个问题	https://www.anthropic.com/research/claude-black-hole-physics
+genie	Genie 4 官方公告	https://deepmind.google/blog/genie-4-is-now-available/
+g6	GPT-6.2 Astra 与 Sol	https://openai.com/index/introducing-gpt-6-2-astra-sol/
+g63	GPT-6.3 Astra	https://openai.com/index/introducing-gpt-6-3-astra/
+sky	矮行星候选体	https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data
+chip	辅助芯片设计	https://openai.com/index/advancing-chip-design-with-our-models/
+quant	量子算法与形式化验证	https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
+planets	系外行星候选体	https://openai.com/index/searching-for-distant-planets-with-astra/
+skydive	Skydive	https://openai.com/index/meet-skydive/
+lyria	Lyria 4	https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/
+decision	Gemini Decision 2	https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/
+nano	Nano Banana 3	https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/
+gene	AlphaGenome 2	https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/
+kin	AlphaFold Kinome	https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+joint	两家机构的联合声明	https://openai.com/index/joint-statement-recent-advances-cryptography/
