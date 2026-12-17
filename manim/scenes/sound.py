@@ -53,6 +53,12 @@ def master(cues,duration,target,mode):
         import ai_history_film as h
         for j,f in enumerate(h.flashes()):
             if f['t']>0:pip(f['t'],1200+(j%6)*118,.029,.33,.13)
+        for b in h.BEATS:
+            if not b.get('feature'):continue
+            big=b['major']>500
+            for j,note in enumerate(([220,330,440,554,660,880,1108,1320] if big else [523,659,784,988,1046,1318])):
+                pip(b['at']+.77+j*(.31 if big else .385),note,.075,(-1)**j*.39,.96)
+            emit(b['at']+h.BAR-0.35,206 if big else 135,3)
         for t in h.CLOSING_TS:pip(t,783,.103,-.22,.52)
         for j in range(4):pip(194.58+.965*j,1100,.043*(1-j*.12),0,.16)
         emit(h.OVERVIEW[0],61,2)

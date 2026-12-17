@@ -101,21 +101,26 @@ def install():
     idx=np.interp(h.GRID,oldgrid,previous['idx'])
     distinct=sorted({Y('2026-'+b['day']) for b in BEATS})
     prior=dict(zip(distinct,[oldend]+distinct))
+    extra=0
     for bar,event_data in enumerate(BEATS,2):
         options=event_data.copy()
         ty=Y('2026-'+options.pop('day'))
-        at=BASE+bar*B
+        at=BASE+(bar+extra)*B
         bt=h.B(at,ty,late=True,**options)
         h.open_window(bt,at-B)
         if bt.get('viz'):bt['win']=('viz',bt['viz'],bt,False)
         h.BEATS[-1]['close']=bt['open']
         h.BEATS.append(bt)
         h.KEYS.append((at,ty))
+        if h.WIDE and bt['label'] in ('黎曼猜想','算术张量几何'):
+            extra+=1
+            bt['feature']=True
+            h.KEYS.append((at+B,ty))
         # All contributions on a single day share a calendar position.
         m=bt.get('major',bt.get('lift'))
         idx+=(150+m*3.45)*h.smooth((h.GRID-prior[ty])/(ty-prior[ty]))
         previous['rows'].append(dict(t=ty,w=m/20,label=bt['label']))
-    last=BASE+(len(BEATS)+2)*B
+    last=BASE+(len(BEATS)+2+extra)*B
     h.KEYS.extend([(last,finish),(last+9*B,finish+.0001)])
     h.OVERVIEW=(last,last+B)
     h.BEATS[-1]['close']=last
@@ -127,8 +132,10 @@ def install():
                ('从会聊天，到奥数金牌水平','不到 3 年'),('从吃面翻车，到视频以假乱真','2 年'),
                ('从奥数银牌，到金牌水平','1 年'),('从单位距离反例，到千禧年难题',str(days('2026-05-20','2026-09-08'))+' 天'),
                ('从千禧年难题，到黎曼猜想',str(days('2026-09-08','2026-11-20'))+' 天'),('从黎曼猜想，到开创欧氏张量几何',str(days('2026-11-20','2026-11-24'))+' 天'),('从黎曼猜想，到算术张量几何',str(days('2026-11-20','2026-12-12'))+' 天')]
+    if h.WIDE:
+        h.CLOSING[-2:]=[('从黎曼猜想，到创造新的数学工具',h.CLOSING[-1][1])]
     h.CLOSING_T0=h.OVERVIEW[1]+h.BEAT
-    h.CLOSING_TS=[h.CLOSING_T0+i*2*h.BEAT for i in range(len(h.CLOSING))]
+    h.CLOSING_TS=[h.CLOSING_T0+i*2*h.BEAT for i in range(len(h.CLOSING)+int(h.WIDE))]
     h.QUESTION_T=h.CLOSING_TS[-1]+2*h.BEAT
     h.FADE=(h.QUESTION_T+4.8,h.QUESTION_T+6.55)
     h.DURATION=round(h.FADE[1]*30)/30

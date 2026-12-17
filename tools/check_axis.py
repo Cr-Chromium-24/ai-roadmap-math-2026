@@ -100,9 +100,9 @@ def check_history():
         assert abs(sample[-1]-b['year'])<1.e-6
     late=[b for b in h.BEATS if b.get('late')]
     assert len(late)==11 and len(continuation.FLASH)==38
-    assert np.allclose(np.diff([b['at'] for b in late]),h.BAR)
+    assert np.allclose(np.diff([b['at'] for b in late]),[h.BAR*(1+int(b.get('feature',False))) for b in late[:-1]])
     assert np.allclose([b['lead'] for b in late],2*h.BEAT)
-    assert h.OVERVIEW[0]-late[0]['at']<43
+    assert h.OVERVIEW[0]-late[0]['at']<43+2*h.BAR*h.WIDE
     assert late[-3]['year']==late[-2]['year']
     news=[f for f in h.flashes() if f['t']>=294]
     assert len(news)==len(continuation.FLASH)

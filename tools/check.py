@@ -12,11 +12,16 @@ h=co.h
 def check():
     assert h.clock_str(h.story(h.DURATION-1))[0]=='2026.12.16'
     assert co.days('2022-11-30',co.TODAY)==1477
-    assert [rhs for lhs,rhs in h.CLOSING[-4:]]==['111 天','73 天','4 天','22 天']
+    if h.WIDE:
+        assert len(h.CLOSING)==8 and h.CLOSING[-1]==('从黎曼猜想，到创造新的数学工具','22 天')
+        assert [b['label'] for b in h.BEATS if b.get('feature')]==['黎曼猜想','算术张量几何']
+    else:
+        assert [rhs for lhs,rhs in h.CLOSING[-4:]]==['111 天','73 天','4 天','22 天']
     assert len(h.BEATS)==67, len(h.BEATS)
     for mode in ('math','full'):
-        notes,total=score(mode)
-        assert round(total*30)==titles[mode][-1]==round(chapters.get(mode)[1]*30)
+        key="cinema" if mode=="full" and h.WIDE else mode
+        notes,total=score(key)
+        assert round(total*30)==titles[key][-1]==round(chapters.get(mode)[1]*30)
         if mode=='full':
             drums=[e.at for e in notes if e.instrument=='drum']
             for b in h.BEATS:
@@ -35,7 +40,7 @@ def check():
     with (root/'docs/2026-manuscripts.csv').open(encoding='utf-8-sig') as f:rows=list(csv.reader(f))[1:]
     assert len(set(q[0] for q in rows))==380 and len(set(q[3] for q in rows))==752
     for b in (h.BEATS[0],h.BEATS[-12],h.BEATS[-5],h.BEATS[-1]):
-        assert h.render_frame(b['at']+.4).get_height()==1920
+        assert h.render_frame(b['at']+.4).get_height()==h.H
     for b in m.DATA:
         assert m.frame(b['hit']+.53).get_width()==1080
         if b['hold']:assert m.frame(b['out']+3).get_height()==1920
@@ -54,22 +59,12 @@ def check():
         for ch,(t,name) in zip(report['chapters'],ev):
             assert abs(float(ch['start_time'])-t)<.002 and ch['tags']['title']==name
         print(path,v['nb_frames'],'frames,',len(ev),'chapters')
-    if len(sys.argv)==9:
-        from itertools import product
-        files={Path(p).stem:Path(p) for p in sys.argv[1:]}
+    if len(sys.argv)==3:
         def digest(path,stream):
-            return sp.check_output(['ffmpeg','-v','error','-i',str(path),'-map','0:'+stream+':0',
+            return sp.check_output(['ffmpeg','-v','error','-i',path,'-map','0:'+stream+':0',
                 '-c','copy','-f','hash','-hash','sha256','-']).strip()
-        for title in ['AI-Roadmap','AI-Mathematics']:
-            tracks={}
-            for orient,sound in product(('Vertical','Horizontal'),('FX','Music')):
-                fname=files[f'{title}-{orient}-{sound}']
-                tracks[orient,sound]=(digest(fname,'v'),digest(fname,'a'))
-            for layout in ['Vertical','Horizontal']:
-                assert tracks[layout,'FX'][0]==tracks[layout,'Music'][0]
-                assert tracks[layout,'FX'][1]!=tracks[layout,'Music'][1]
-            for sound in ['Music','FX']:
-                assert tracks['Horizontal',sound][1]==tracks['Vertical',sound][1]
-            print(title,'matched video and audio streams')
-    print("Source and timeline checks passed")
+        a,b=sys.argv[1:]
+        assert digest(a,'v')==digest(b,'v')
+        assert digest(a,'a')!=digest(b,'a')
+    print('Source and timeline checks passed')
 if __name__=='__main__':check()

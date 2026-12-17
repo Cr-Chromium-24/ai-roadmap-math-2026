@@ -1797,6 +1797,11 @@ def math_titles():
 
 def render_frame(t):
     s_ = _render_frame(t)
+    if WIDE:
+        for event in BEATS:
+            if event.get("feature") and .31<t-event["at"]<4.52:
+                from closeups import overlay
+                overlay(s_,t,event)
     shake = 0.0
     for bt in BEATS:                                   # a small camera shake on the big breakthroughs
         if bt.get("major") and 0 <= t - bt["at"] < 0.45:

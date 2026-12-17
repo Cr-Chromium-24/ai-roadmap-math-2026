@@ -33,6 +33,7 @@ def get(mode):
     events=[(0,'1943  神经元模型')]
     for b in h.BEATS[1:]:
         events.append((max(0,b['open']),b['title'] if not b.get('late') else h.date_label(b['year']).strftime('%m.%d')+'  '+b['label']))
+    events.extend((b['at']+.42,'特写  '+b['label']) for b in h.BEATS if b.get('feature'))
     events.extend([(h.STOP[0],'时间，开始加速了'),(h.WALL[0]-.5,'数学手稿墙'),(h.OVERVIEW[0],'1943 到今天'),(h.CLOSING_T0,'从一次突破到下一次突破')])
     return sorted(events),h.DURATION,'AI 发展路线图 · 1943—2026'
 def add(mode,src,dst):
@@ -65,7 +66,7 @@ def guides():
     '5. 11 月 20 日的时间点采用 Alpöge 公告日。MIT 的独立复核记录同时给出检查步骤与已知局限。11 月 24 日的欧氏张量几何与 12 月 12 日的算术张量几何对应两批不同的公开手稿。后者英文名为 Arithmetic tensor geometry。',
     '6. 12 月 7 日公布的是命题。12 月 12 日独立复核团队收到证明文件。[41 条命题及其复核入口](41-statements.csv) 可逐项查阅。OpenAI 同日在另一个项目中公开的论文署期多为 12 月 11 日。成片统一用项目发布记录的日期。'])
     file.write_text('\n'.join(lines)+'\n')
-    lines=['# AI 发展路线图','', '完整时间线从 1943 年到 2026 年 12 月 16 日。片中可以用支持章节的播放器直接跳转。主图为近期事件保留较多横向空间，局部刻度按日历推进。曲线高度示意入选事件的影响。', '',
+    lines=['# AI 发展路线图','', '横屏版时间线从 1943 年到 2026 年 12 月 16 日。片中可以用支持章节的播放器直接跳转。主图为近期事件保留较多横向空间，局部刻度按日历推进。曲线高度示意入选事件的影响。', '',
            '## 两次突破之间','', '| 起点 | 终点 | 相隔 |','|---|---|---:|']
     for n1,d1,n2,d2 in [
        ('ChatGPT（GPT-3.5）','2022-11-30','本片截止日',c.TODAY),

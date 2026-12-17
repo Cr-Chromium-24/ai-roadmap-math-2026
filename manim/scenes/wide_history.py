@@ -29,7 +29,8 @@ def track(c,t,ov):
     a=(1-ov)*ease(t/.75)
     word(c,f'{b+1:02}  /  {len(h.BEATS)}',123,996,22,P,a*.75,LAT,132)
     path(c,[(202,988),(583,988)],P,.33*a,1.4)
-    x=202+381*min(1,t/h.OVERVIEW[0])
+    elapsed=t-sum(min(h.BAR,max(0,t-b['at'])) for b in h.BEATS if b.get('feature'))
+    x=202+381*min(1,elapsed/(h.OVERVIEW[0]-2*h.BAR))
     path(c,[(202,988),(x,988)],G,.88*a,2.4)
     dot(c,x,988,3.2,G,a,.75)
 
@@ -50,7 +51,10 @@ def finale(c,t,cam,ov):
         alpha=ease((t-h.CLOSING_TS[j])/.46)
         y=258+j*66
         h.text(c,l,72,y,29,P,alpha)
-        glow(c,r,639,y+1,39,alpha,bold=True,align='right')
+        if j==7:
+            alpha=ease((t-h.CLOSING_TS[-1])/.46)
+            path(c,[(72,y+31),(639,y+31)],G,.57*alpha,1.5)
+        glow(c,r,639,y+1,44 if j==7 else 39,alpha,bold=True,align='right')
     glow(c,'下一次，还要多久？',72,933,54,ease((t-h.QUESTION_T)/.78),'#fff3d6',True)
     chart.final_tags(c,t,cam,ov)
     mid=float(chart.sx(cam,Y('2022-11-30')))

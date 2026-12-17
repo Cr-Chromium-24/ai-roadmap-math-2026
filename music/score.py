@@ -50,6 +50,14 @@ HISTORY=[
  (349.179,'aFs','after',.51),
  (359.8105,'C','end',.49),
  (366.3666667,'','',0)]
+CINEMA=[row for row in HISTORY if row[0]<306]+[
+ (306.653,'CsG','summit',1.0),
+ (318.251,'DGb','flight',.94),
+ (329.849,'ADFx','summit',1.0),
+ (345.313,'FrG','thaw',.74),
+ (356.911,'aFs','after',.51),
+ (367.5425,'C','end',.49),
+ (11223/30,'','',0)]
 MATHEMATICS=[
  (0.,'m','glass',.56),
  (5.35,'dFBsmFgCaBFgmC','lattice',.59),
@@ -100,7 +108,7 @@ ARCS=[
  [1,2,4,3,5,6,5,3]]
 def score(mode):
     math=mode=='math'
-    cues=MATHEMATICS if math else HISTORY
+    cues=MATHEMATICS if math else CINEMA if mode=="cinema" else HISTORY
     rng=random.Random(41+int(math))
     events=[]
     def put(t,k,n,g,dur,pan=0):
@@ -222,5 +230,5 @@ def score(mode):
         # Four sparse statements become a single run, then resolve at the question.
         for j,t0 in enumerate((342.4135,346.2795,350.1455,354.0115,357.8775)):
             for k,pitch in enumerate(((60,67),(62,67),(60,64,69),(65,69,72,76),(62,67,69,74,79))[j]):
-                put(t0+.08+k*.9/(j+1),'harp',pitch,.49,1.83,-.5+.23*k)
+                put(t0+(7.732 if mode=='cinema' else 0)+.08+k*.9/(j+1),'harp',pitch,.49,1.83,-.5+.23*k)
     return sorted(events),cues[-1][0]

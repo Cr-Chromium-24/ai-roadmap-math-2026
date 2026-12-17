@@ -121,7 +121,7 @@ def master(mode,target):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('mode',choices=('math','full','both'))
+    p.add_argument('mode',choices=('math','full','both','cinema'))
     p.add_argument('--out',type=Path,default=ROOT.parent/'build'/'music')
     args=p.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)

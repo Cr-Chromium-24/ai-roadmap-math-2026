@@ -16,7 +16,7 @@ for name,shots in [('AI-Roadmap',[46.5,126.7,197,326.3,363]),('AI-Mathematics',[
         sheet=Image.new('RGB',(1656,576),(23,19,13))
         for i,t in enumerate(shots):sheet.paste(frame(movie,t,324,576),(333*i,0))
         sheet.save(out/(name+('-1943' if name=='AI-Roadmap' else '')+'-2026.jpg'),quality=94,subsampling=0)
-for name,shots in [('AI-Roadmap',[46.5,126.7,326.3,363]),('AI-Mathematics',[63,140,269,440])]:
+for name,shots in [('AI-Roadmap',[309.33,331.23,333.58,371]),('AI-Mathematics',[63,140,269,440])]:
     movie=source/f'{name}-Horizontal-FX.mp4'
     if not movie.exists():continue
     sheet=Image.new('RGB',(1682,954),(30,28,22))

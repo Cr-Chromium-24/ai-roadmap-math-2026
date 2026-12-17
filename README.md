@@ -6,31 +6,31 @@
 
 | 影片与画幅 | 有背景音乐 | 无背景音乐 |
 |---|---|---|
-| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Horizontal-FX.mp4) |
+| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.2/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.2/AI-Roadmap-Horizontal-FX.mp4) |
 | AI 发展路线图 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-FX.mp4) |
 | 2026 AI 数学 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-FX.mp4) |
 | 2026 AI 数学 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-FX.mp4) |
 
-[查看全部成片和校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.1) · [《星火》与《临界线》的配乐工程](music/README.md) · [前一版八支成片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17)
+[横屏特写版与校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.2) · [《星火》与《临界线》的配乐工程](music/README.md) · [前一版八支成片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.1)
 
-横屏为 1920 × 1080，竖屏为 1080 × 1920。全部采用 30 fps、H.264 视频、48 kHz 双声道 AAC 和中文章节。两个画幅独立构图，共用分镜时间。两种声音版本均有提示音与爆炸音效，无旁白。含短暂强光和闪烁。
+横屏为 1920 × 1080，竖屏为 1080 × 1920。全部采用 30 fps、H.264 视频、48 kHz 双声道 AAC 和中文章节。本次只更新发展史横屏版，竖屏和数学篇沿用前一版。两种声音版本均有提示音与爆炸音效，无旁白。含短暂强光和闪烁。
 
-[对照两部影片的新旧曲线](docs/curve-comparison.jpg) · [对照发展史前后的三个镜头](docs/roadmap-cards.jpg)
+[上一版曲线修订对照](docs/curve-comparison.jpg) · [上一版镜头对照](docs/roadmap-cards.jpg)
 
 ## 一条线，83 年
 
-**AI 发展路线图** · 06:06.37 · 71 章 · 67 个主节点 · [完整时间线及资料](docs/完整版.md)
+**AI 发展路线图 · 横屏** · 06:14.10 · 73 章 · 67 个主节点 · [完整时间线及资料](docs/完整版.md)
 
-![横版中的寒冬、AlexNet、张量几何与总览](docs/AI-Roadmap-16x9.jpg)
+![黎曼猜想、算术张量几何、光电爆炸与片尾](docs/AI-Roadmap-16x9.jpg)
 
 <details>
-<summary>查看竖屏画面</summary>
+<summary>查看上一版竖屏画面 · 06:06.37 · 71 章</summary>
 
 ![竖版的寒冬、AlexNet、倒数、张量几何与结尾](docs/AI-Roadmap-1943-2026.jpg)
 
 </details>
 
-第二期原始分镜止于 10 月 18 日。手稿墙之后，11 个主节点以每小节 3.866 秒的节奏登场，从第一个节点亮起到拉远共 42.526 秒。另有 38 条快讯沿用前段的滚动列表。主镜头统一使用左侧事件窗、飞入曲线的图解和回溯弧线。配乐《星火》和提示音按新的画面时间重新编排。
+第二期原始分镜止于 10 月 18 日。手稿墙之后，11 个主节点各占一小节。横屏在 05:07 和 05:30 为黎曼猜想、算术张量几何各加一小节特写，零点汇聚到临界线，旋转的三维点阵沿三个方向传递光脉冲。片尾合并最后两行，显示「从黎曼猜想，到创造新的数学工具　22 天」。另有 38 条快讯沿用前段的滚动列表。主镜头统一使用左侧事件窗、飞入曲线的图解和回溯弧线。配乐《星火》和提示音按新的画面时间重新编排。
 
 主图保留两次寒冬的回落，在 GPT-3.5 出场前的停顿中拉远。后段为近几年逐渐增加横向空间，右侧加速上升的轨迹由同一组转折点绘制。局部时间轴标出年月日。片尾以 2022 年 11 月 30 日 ChatGPT 上线为基准，计算到 2026 年 12 月 16 日共 1477 天。
 
@@ -43,7 +43,7 @@
 ![横版的单位距离、NS、黎曼零点与年终总览](docs/AI-Mathematics-16x9.jpg)
 
 <details>
-<summary>查看竖屏画面</summary>
+<summary>查看上一版竖屏画面 · 06:06.37 · 71 章</summary>
 
 ![单位距离、流体、黎曼节点、零点与年终总览](docs/AI-Mathematics-2026.jpg)
 
@@ -67,23 +67,13 @@
 python3 make_editions.py
 ```
 
-这个命令会生成四个画面版本、两首配乐与八支带章节的 MP4，并执行时间轴、音画与章节检查。视频和 SHA-256 校验文件保存在 `build/editions/`。已有前一版渲染缓存时，请使用 `python3 make_editions.py --redo` 重新生成，旧片长度与新配乐不同。
-
-单独生成一个画幅或修改音轨时，可以分别运行以下命令。
-
-```bash
-python3 render.py full --landscape
-python3 render.py math
-python3 music/studio.py both
-python3 tools/check_axis.py
-```
-
-横竖屏中间文件分别放在 `build/16x9/` 与 `build/9x16/`。再次运行会复用完成的片段。修改画面后加 `--redo` 重画。修改音效或章节时，用 `render.py` 加 `--only mux` 重新封装，再运行 `make_editions.py`。已包含图像、乐谱和乐器单音，可离线渲染。运行 `python3 manim/scenes/chapters.py` 可刷新两份时间线。
+这个命令只生成横屏发展史的配乐版、仅音效版与 SHA-256 校验文件，保存在 `build/roadmap-wide/editions/`。若修改画面，请加 `--redo`。可用 `python3 music/studio.py cinema` 单独导出横屏配乐。用 `ROADMAP_ORIENT=landscape python3 manim/scenes/chapters.py` 刷新章节表。其余六个文件的生成方式见[上一版源码](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/tree/v2026.12.17.1)。
 
 | 要改的内容 | 对应文件 |
 |---|---|
 | 1943 年起的事件与原始渲染器 | [ai_history_film.py](manim/scenes/ai_history_film.py) |
 | 发展史曲线、两个视野与时间刻度 | [history_axis.py](manim/scenes/history_axis.py) |
+| 横屏特写 | [closeups.py](manim/scenes/closeups.py) |
 | 追加新闻、片尾、节点和强度 | [continuation.py](manim/scenes/continuation.py) |
 | 数学篇逐条文案与强度 | [math_2026.psv](ai_history/math_2026.psv) |
 | 数学篇曲线和特写 | [mathematics.py](manim/scenes/mathematics.py) 与 [motifs.py](manim/scenes/motifs.py) |
