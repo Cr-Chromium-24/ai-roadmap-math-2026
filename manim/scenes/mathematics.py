@@ -39,6 +39,9 @@ for i,b in enumerate(DATA):
     nodes.append(nodes[-1]+(8.+power**.92 if power else -31.))
 n=len(DATA)
 ps=PchipInterpolator(np.arange(n+1),nodes)
+from calendar_axis import Ruler
+ruler=Ruler(DATA,73.,600.,899.,25)
+peak=np.maximum.accumulate(nodes)
 times=[b['start'] for b in DATA]
 duration=round((end+18.1)*30)/30
 cues+=[(2.1,65),(end+1.2,97)]
@@ -121,10 +124,8 @@ def heading(c,b,t):
     return f,mini
 def coord(x,cur,ov=0):
     x=np.asarray(x)
-    lam=6.7+ov*30
-    left=73.;right=(left+600*min(1,cur/7.4))*(1-ov)+972*ov
-    xx=right-(right-left)*np.log1p(np.maximum(cur-x,0)/lam)/math.log1p(max(cur,.01)/lam)
-    yy=1504-(590+170*ov)*(np.maximum(ps(x),0)/max(485,ps(cur),ps(math.floor(cur))))**(1.12+.08*ov)
+    xx=ruler.project(x,cur,ov)
+    yy=1504-(590+170*ov)*(np.maximum(ps(x),0)/max(485,ps(cur),peak[math.floor(cur)]))**(1.12+.08*ov)
     return xx,yy
 def linepos(k,cur,ov):
     x,y=coord(k,cur,ov)
@@ -137,31 +138,22 @@ def curve(c,t,cur,ov=0):
     radius=112+13*sin(t*2)
     halo(c,x,y,radius,G,.78);halo(c,x,y,40,P,.92);dot(c,x,y,7,P)
     c.set_source_surface(h.streak_surface('#ffd978'),x-450,y-12);c.paint_with_alpha(.88)
-    ht=1581;path(c,[(66,ht),(x+27,ht)],CREAM,.45,1.)
-    last=2000
-    marks=[b for b in DATA if b['i']+1<cur+.0001]
+    ruler.draw(c,cur,ov,1581)
+    marks=DATA[:int(cur)]
+    positions=list(zip(*coord(np.arange(len(marks)+1),cur,ov)))
     a=1-ov
-    # Prioritize dates of special cuts, and never superpose calendar ticks.
-    used=[]
-    yy0=1550
-    for b in reversed(marks):
-        i=b['i']+1
-        xx,yy=linepos(i,cur,ov)
+    for b in marks:
+        xx,yy=positions[b['i']+1]
         col=AZURE if b['power']==0 else G if b['power']>=125 else CREAM
-        r=3.+min(7,b['power']*.016)
-        dot(c,xx,yy,r,col,.98,.57)
-        if (last-xx>103 and b['date'] not in used):
-            path(c,[(xx,ht),(xx,ht+10)],CREAM,.56,1.38)
-            caption(c,b['date'].replace('-','.'),xx,ht+42,25,CREAM,.77,False,'center',h.LATIN)
-            last=xx;used.append(b['date'])
+        dot(c,xx,yy,3.+min(7,b['power']*.016),col,.98,.57)
     if a>0:
         placed=[]
         ranked=sorted(marks,key=lambda b:(b['cut']!='-',b['power'],b['i']),reverse=True)
         for b in ranked:
             i=b['i']+1
-            if t<b['hit']+2.15:continue
+            if t < b["out"]:continue
             if cur>10 and b['power']<115 and i<cur-3:continue
-            xx,yy=linepos(i,cur,ov)
+            xx,yy=positions[i]
             size=27 if b['power']>=140 else 25
             width=min(216,len(b['label'])*size)
             # Align older annotations below and to the right of the line when the left margin runs out.
@@ -172,13 +164,12 @@ def curve(c,t,cur,ov=0):
             else:tx=xx-width/2-23;ty=yy-18
             if any(abs(ty-py)<46 and abs(tx-px)<(width+w)*.5+12 for px,py,w in placed):continue
             if ty<928 and tx<165:continue
-            aa=a*ease((t-b['hit']-2.15)/.46)
+            aa=a*ease((t-b['out'])/.46)
             col=G if b['power']>=195 else CREAM
             path(c,[(xx,yy),(xx+(21 if right else -21),ty-7)],col,.52*aa,1.5)
             word(c,b['label'],tx,ty,size,col,(.95 if b['power']>=150 else .76)*aa,CJK,width)
             placed.append((tx,ty,width))
     caption(c,'AI 数学',48,956,23,CREAM,.44*(1-ov))
-    if cur<.97:caption(c,'01.01',73,ht+42,25,CREAM,.74,False,'center',h.LATIN)
     return x,y
 def node(c,t,b):
     a=t-b['start']
@@ -198,7 +189,7 @@ def node(c,t,b):
             circ(c,x,y,ring,G,max(0,.85-dt*.63),2.8)
     else:halo(c,x,y,133,AZURE,.55)
     if dt>=0:
-        al=ease(dt/.56)
+        al=ease(dt/.56)*(1-ease((t-b['out']+.32)/.32))
         path(c,[(x+10,y+7),(x+42,y+42),(x+68,y+42)],P,.82*al,1.5)
         caption(c,b['label'],x+38,y+93,35 if power>=140 else 32,CREAM,al,True)
         if power>=140:caption(c,'◆  '+b['area'],x+41,y+144,25,G,al)

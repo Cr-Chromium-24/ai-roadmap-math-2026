@@ -1,21 +1,25 @@
-"""Render the two 30 fps portrait films as recoverable, independently encoded chunks."""
+"""Render the two 30 fps films as recoverable, independently encoded chunks."""
 import subprocess as sp,sys,os,time,argparse,json
 from pathlib import Path
 os.environ['OPENBLAS_NUM_THREADS']='1'
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here/'manim/scenes'))
+if "--landscape" in sys.argv:os.environ["ROADMAP_ORIENT"]="landscape"
 import ai_history_film as h
 from math import ceil
 def produce(mode):
     if mode=='math':
         import mathematics
+        if h.WIDE:
+            import wide_math
+            return wide_math.frame,mathematics.duration,mathematics.cues
         return mathematics.frame,mathematics.duration,mathematics.cues
     import continuation
     continuation.install()
     return h.render_frame,h.DURATION,[(b['at'],b.get('major',b.get('lift',32)) if not b.get('setback') else -1) for b in h.BEATS]
 def chunk(func,first,last,path):
     pth=path.with_suffix('.part.mp4')
-    params=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgra','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g','60','-movflags','+faststart',str(pth)]
+    params=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{h.W}x{h.H}','-r','30','-i','-','-c:v','libx264','-threads','3','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g','60','-movflags','+faststart',str(pth)]
     start=time.monotonic()
     p=sp.Popen(params,stdin=sp.PIPE)
     try:
@@ -33,8 +37,9 @@ def run():
     pa.add_argument('mode',choices=['full','math'])
     pa.add_argument('--out',type=Path,default=here/'build')
     pa.add_argument('--only',choices=['act1','act2','mux','all'],default='all')
+    pa.add_argument('--landscape',action='store_true')
     pa.add_argument('--redo',action='store_true')
-    a=pa.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    a=pa.parse_args();out=a.out.resolve()/("16x9" if h.WIDE else "9x16");out.mkdir(parents=True,exist_ok=True)
     if a.mode=='math' and a.only in ('act1','act2'):pa.error("Use --only all or mux for the math cut.")
     func,dur,cues=produce(a.mode)
     frames=round(dur*30)

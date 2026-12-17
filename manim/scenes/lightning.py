@@ -50,11 +50,12 @@ def nova(c,x,y,t,m,seed=5):
             for w,b in ((13,.05),(5,.16),(1.65,.92)):
                 tint(c,col,a*b); c.set_line_width(w);c.stroke_preserve()
             c.new_path()
+    x0,y0,x1,y1=c.clip_extents()
     for i,(ang,k,w,k2) in enumerate(ions(seed,m)):
         dist=r*(1.15*p+.14*t)*k
         dx=cos(ang);dy=sin(ang)
         px=x+dist*dx;py=y+dist*dy+105*t*t*(.2+k2)
-        if px<0 or py<0 or px>1080 or py>1920:continue
+        if px<x0 or py<y0 or px>x1 or py>y1:continue
         a=min(1,u*(.66+.5*sin(25*t+ang*16)+k2))
         if i%4==0:halo(c,px,py,8*w,col,.56*a)
         tint(c,(1,.96,.85) if i%3 else col,a)

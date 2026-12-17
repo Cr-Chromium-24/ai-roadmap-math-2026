@@ -106,9 +106,9 @@ def install():
     h.QUESTION_T=h.CLOSING_TS[-1]+2*h.BEAT
     h.FADE=(h.QUESTION_T+4.8,h.QUESTION_T+6.55)
     h.DURATION=round(h.FADE[1]*30)/30
-    h.LAYOUT['y_top_ov']=.234
-    h.LAYOUT['y_base_ov']=.758
-    h.LAYOUT['closing']=(55,316,59)
+    if not h.WIDE:h.LAYOUT['y_top_ov']=.234
+    if not h.WIDE:h.LAYOUT['y_base_ov']=.758
+    if not h.WIDE:h.LAYOUT['closing']=(55,316,59)
     h.FORMULAS.extend((b['year'],b['side'][0]) for b in h.BEATS if b.get('late') and b['cat'].startswith('数学') and b['label'] in ['黎曼猜想','欧氏张量几何','VP ≠ VNP','abc 猜想'])
     h.formula_times.cache_clear()
 def side(ctx,bt,t):
@@ -116,12 +116,14 @@ def side(ctx,bt,t):
     if a<.01:return
     head,one,two=bt['side']
     col=h.hx('#f7d083')
+    if h.WIDE:ctx.save();ctx.translate(192,-297)
     x,y=796,456
     txtfont=h.SERIF if any(ord(k)>0x3200 for k in head) else LAT
     word(ctx,head,x,y,68,col,a,txtfont,438)
     path(ctx,[(655,496),(938,496)],col,.48*a,1.35)
     word(ctx,one,x,563,31,P,.96*a,CJK,450)
     word(ctx,two,x,615,31,P,.91*a,CJK,453)
+    if h.WIDE:ctx.restore()
 def labels(ctx,t,cam,ov):
     # Reserve a single leftward ladder for recent milestones.
     if t<294:return

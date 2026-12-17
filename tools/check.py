@@ -1,4 +1,4 @@
-"""Check source consistency. With two video paths, also inspect stream and chapter metadata."""
+"""Check source consistency. With video paths, also inspect stream and chapter metadata."""
 from pathlib import Path
 import csv,sys,subprocess as sp,json
 root=Path(__file__).resolve().parent.parent
@@ -32,12 +32,33 @@ def check():
         mode='math' if 'Mathematics' in path else 'full'
         report=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_chapters','-of','json',path]))
         v,a=report['streams'][:2];ev,dur,_=chapters.get(mode)
-        assert (v['width'],v['height'],v['avg_frame_rate'])==(1080,1920,'30/1')
+        wide=('Horizontal' in Path(path).stem or '16x9' in Path(path).parts)
+        assert (v['width'],v['height'])==((1920,1080) if wide else (1080,1920))
+        assert (v['avg_frame_rate'],v['codec_name'],v['pix_fmt'])==('30/1','h264','yuv420p')
+        assert a['sample_rate']=='48000'
+        assert abs(float(v['start_time'])-float(a['start_time']))<.002
         assert a['codec_name']=='aac' and a['channels']==2
         assert int(v['nb_frames'])==round(dur*30) and abs(float(a['duration'])-dur)<.08
         assert len(report['chapters'])==len(ev)
         for ch,(t,name) in zip(report['chapters'],ev):
             assert abs(float(ch['start_time'])-t)<.002 and ch['tags']['title']==name
         print(path,v['nb_frames'],'frames,',len(ev),'chapters')
+    if len(sys.argv)==9:
+        from itertools import product
+        files={Path(p).stem:Path(p) for p in sys.argv[1:]}
+        def digest(path,stream):
+            return sp.check_output(['ffmpeg','-v','error','-i',str(path),'-map','0:'+stream+':0',
+                '-c','copy','-f','hash','-hash','sha256','-']).strip()
+        for title in ['AI-Roadmap','AI-Mathematics']:
+            tracks={}
+            for orient,sound in product(('Vertical','Horizontal'),('FX','Music')):
+                fname=files[f'{title}-{orient}-{sound}']
+                tracks[orient,sound]=(digest(fname,'v'),digest(fname,'a'))
+            for layout in ['Vertical','Horizontal']:
+                assert tracks[layout,'FX'][0]==tracks[layout,'Music'][0]
+                assert tracks[layout,'FX'][1]!=tracks[layout,'Music'][1]
+            for sound in ['Music','FX']:
+                assert tracks['Horizontal',sound][1]==tracks['Vertical',sound][1]
+            print(title,'matched video and audio streams')
     print("Source and timeline checks passed")
 if __name__=='__main__':check()
