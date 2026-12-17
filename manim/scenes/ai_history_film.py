@@ -314,8 +314,9 @@ for b in BEATS:
     if b["label"]=="Transformer 注意力机制":
         b["desc"]="每个词都能关注其他词，ChatGPT 里的 T 由此而来"
 INJECT = BEAT             # the window shrinks and flies into the head during the last beat before the node
-for _i, _b in enumerate(BEATS):
-    gap_prev = _b["at"] - BEATS[_i - 1]["at"] if _i else 8.0
+def open_window(_b, previous):
+    """Use the same lead, beat grid and injection time for every card."""
+    gap_prev = _b["at"] - previous if previous is not None else 8.0
     _b["lead"] = _b.get("lead_fixed") or max(2.0, min(5.5, 0.6 * gap_prev))
     _bt = beat_times()                                  # windows open on a beat, at least two beats before the node
     _o = snap(_b["at"] - _b["lead"], half=False)
@@ -323,6 +324,12 @@ for _i, _b in enumerate(BEATS):
         _o = float(_bt[max(0, int(np.argmin(np.abs(_bt - _o))) - 1)])
     _b["lead"] = _b["at"] - _o
     _b["open"] = _b["at"] - _b["lead"]
+
+
+for _i, _b in enumerate(BEATS):
+    open_window(_b, BEATS[_i - 1]["at"] if _i else None)
+
+
 def has_img(name):
     return bool(name) and all(os.path.exists(os.path.join(IMG, n)) for n in name.split("|"))
 
@@ -575,17 +582,21 @@ def flashes():
         if i >= len(ts):
             continue
         q = [int(x) for x in d.split("-")]
-        out.append(dict(t=snap(float(ts[i])), year=y, name=name, text=txt, tag=tag,
+        hit = snap(float(ts[i]))
+        # Stagger dense news at half-beat intervals so none disappear beneath
+        # the six visible rows. The printed date and the source pin stay exact.
+        if hit >= 294 and out:
+            hit = max(hit, out[-1]["t"] + BEAT / 2)
+        out.append(dict(t=hit, year=y, name=name, text=txt, tag=tag,
                         dl=f"{q[1]:02d}.{q[2]:02d}" if q[0] >= 2026 else f"{q[0]}.{q[1]:02d}"))
     return out
 
 
-def flash_layout(t, hxp, hyp, y0=None):
+def flash_layout(t):
     """Visible flashes, newest on top: (flash, baseline y, alpha, row height); older rows slide down as new ones arrive."""
     act = sorted([f for f in flashes() if 0 <= t - f["t"] < fl_life(f["year"])], key=lambda f: -f["t"])
     act = act[:6] if act and act[0]["year"] > 2022.95 else act[:5]
-    out, y = [], (y0 if y0 is not None and act and act[0]["year"] > 2022.95 else hyp + (180 if act and act[0]["year"] > 2022.95 else 128))
-    if WIDE:y=623 if t>195 else 677
+    out, y = [], ((623 if t>195 else 677) if WIDE else 1028)
     for f in act:
         age = t - f["t"]
         life = fl_life(f["year"])
@@ -600,12 +611,6 @@ def flash_layout(t, hxp, hyp, y0=None):
     return out
 
 
-# a dozen key nodes keep a small label on the line after their moment (not more: it gets messy)
-KEEP = [(1950.8, "图灵测试"), (1956.6, "达特茅斯会议"), (1958.55, "感知机"), (1975.0, "第一次寒冬"), (1986.78, "反向传播"),
-        (1987.2, "第二次寒冬"), (1997.37, "深蓝"), (2012.75, "AlexNet"), (2016.2, "AlphaGo"), (2017.45, "Transformer"),
-        (2020.41, "GPT-3"), (date_to_year("2022-11-30"), "ChatGPT"), (2023.2, "GPT-4"), (2024.36, "GPT-4o"), (2024.70, "o1"),
-        (2025.05, "DeepSeek-R1"), (2025.38, "AI 视频"), (2025.55, "奥数金牌"), (2025.88, "编程智能体"), (2026.173, "GPT-5.4"),
-        (date_to_year("2026-05-20"), "埃尔德什"), (date_to_year("2026-09-08"), "千禧年难题")]
 # cairo <-> numpy helpers and cached sprites
 # ======================================================================================
 _keep = []
@@ -876,6 +881,7 @@ def draw_formulas(ctx, t, ov):
             continue
         a = float(smooth(age / 1.2)) * (1 - float(smooth((age - FORMULA_LIFE + 1.5) / 1.5))) * (1 - ov)
         x, y, size = FORMULA_SLOTS[i % len(FORMULA_SLOTS)]
+        if WIDE and t>STOP[1] and y>280:continue
         ctx.select_font_face("DejaVu Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); ctx.set_font_size(size)
         ctx.set_source_rgba(0.96, 0.88, 0.7, 0.11 * a)
         wd = draw_math(ctx, fml, 0, y, size, draw=False)
@@ -897,6 +903,14 @@ def viz_draw(kind, ctx, p, tt, col):
     def line(x0, y0, x1, y1, wdt, a):
         ctx.set_source_rgba(r, g, b, a); ctx.set_line_width(wdt); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
     S = VS
+    if kind == "beal":
+        ctx.select_font_face("DejaVu Serif")
+        for j,(src,base,size) in enumerate([("A^x + B^y = C^z", 221, 62), ("x, y, z > 2", 294, 39)]):
+            width=draw_math(ctx,src,0,base,size,draw=False)
+            ctx.set_source_rgba(1.,.82,.5,smooth((p-.24*j)*3.5))
+            draw_math(ctx,src,(S-width)/2,base,size)
+        line(60,245,60+(S-120)*smooth(p*2),245,1.4,.67)
+        return
     if kind.startswith("extra:"):
         from motifs import draw
         draw(ctx,kind[6:],S/2,S/2,S*.49,tt,p)
@@ -1675,46 +1689,12 @@ def clock_str(T):
 
 
 # ======================================================================================
-# camera: the past squeezes left (x) and down (y); the overview at the end widens the frame
+# The main curve and the date ruler share one projection.
 # ======================================================================================
 X_LEFT, X_HEAD, Y_TOP, Y_BASE = LAYOUT["x_left"], LAYOUT["x_head"] * W, LAYOUT["y_top"] * H, LAYOUT["y_base"] * H
 
 
-def camera(T, ov=0.0):
-    c = float(np.interp(T, [1943, 1968, 1985, 2000, 2012, 2018, 2022, 2024, 2025.5, 2026.8],
-                        [90, 70, 45, 30, 16, 9, 5, 3, 2, 1.4]))
-    c = mix(c,.022, smooth((T-date_to_year("2026-10-18"))/.046))
-    c = mix(c, 0.31 if WIDE else 6.0, ov)
-    x_head = min(X_HEAD, X_LEFT + (X_HEAD - X_LEFT) * (T - 1943.0) / 25.0)
-    x_head = mix(x_head, (0.944 if WIDE else 0.90) * W, ov)
-    i = min(int(np.searchsorted(GRID, T)), len(GRID) - 1)
-    floor = float(np.interp(T, [1943, 1965, 1990], [125, 100, 60]))
-    m = max(floor, float(data()["run_max"][i]))
-    p = mix(float(np.interp(T, [1943, 2000, 2012, 2020, 2026.8], [1.0, 1.0, 1.15, 1.35, 1.6])), 1.6, ov)
-    return dict(T=T, c=c, x_head=x_head, m=m, p=p, D=math.log1p(max(T - 1943.0, 1e-3) / c),
-                x_left=mix(X_LEFT, LAYOUT["x_left_ov"], ov),
-                y_top=mix(Y_TOP, LAYOUT["y_top_ov"] * H, ov), y_base=mix(Y_BASE, LAYOUT["y_base_ov"] * H, ov))
-
-
-def sx(cam, t):
-    if isinstance(t,(float,int)):
-        return cam["x_head"]-(cam["x_head"]-cam["x_left"])*math.log1p(max(cam["T"]-t,0.)/cam["c"])/cam["D"]
-    u = np.log1p(np.maximum(cam["T"] - np.asarray(t, float), 0.0) / cam["c"]) / cam["D"]
-    return cam["x_head"] - (cam["x_head"] - cam["x_left"]) * u
-
-
-def sy(cam, v):
-    return cam["y_base"] - (cam["y_base"] - cam["y_top"]) * (np.maximum(np.asarray(v, float), 0.0) / cam["m"]) ** cam["p"]
-
-
-def line_y(cam, t):
-    return sy(cam, I(t))
-
-
-def sample_ts(cam, t0, n=360):
-    T, c, D = cam["T"], cam["c"], cam["D"]
-    u0 = math.log1p(max(T - t0, 0.0) / c) / D
-    return T - c * np.expm1(np.linspace(u0, 0.0, n) * D)
+import history_axis as chart
 
 
 def wrap(s, n):
@@ -1756,31 +1736,6 @@ def date_label(t):
     y = int(math.floor(t + 1e-9))
     d = datetime.date(y, 1, 1) + datetime.timedelta(days=int((t - y) * (366 if y==2024 else 365)))
     return d
-
-
-def ruler_ticks(cam):
-    """Ticks for the bottom time axis: decades, years, then months (2023+), then days (2026), keeping 84 px apart."""
-    T = cam["T"]
-    cands = [(float(y), str(y), 0) for y in range(1950, 2030, 10) if y <= T]
-    cands += [(float(y), str(y), 1) for y in range(1943, 2027) if y <= T and y % 10]
-    cands += [(y + (m - 1) / 12, f"{y}.{m:02d}", 2) for y in (2023, 2024, 2025, 2026) for m in range(1, 13)
-              if (m > 1) and y + (m - 1) / 12 <= T]
-    if T > 2026.3:
-        import datetime
-        d0 = datetime.date(2026, 5, 1)
-        for k in range(0, 200, 4):
-            d = d0 + datetime.timedelta(days=k)
-            ty = 2026 + (d - datetime.date(2026, 1, 1)).days / 365
-            if ty <= T and d.day != 1:
-                cands.append((ty, f"{d.month:02d}.{d.day:02d}", 3))
-    placed = []
-    for lvl in range(4):
-        for ty, lab, l in sorted([c for c in cands if c[2] == lvl], key=lambda c: -c[0]):
-            x = float(sx(cam, ty))
-            if x < cam["x_left"] - 2 or any(abs(x - px) < 84 for px, _, _ in placed):
-                continue
-            placed.append((x, lab, lvl))
-    return placed
 
 
 # ======================================================================================
@@ -1858,7 +1813,7 @@ def render_frame(t):
 def _render_frame(t):
     T = story(t)
     ov = float(smooth((t - OVERVIEW[0]) / (OVERVIEW[1] - OVERVIEW[0])))
-    cam = camera(T, ov)
+    cam = chart.camera(T, ov, t)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(s)
     pw = palette_weights(T)
@@ -1876,7 +1831,8 @@ def _render_frame(t):
         if k > 0.01:
             ctx.set_source_surface(era_surface(name, op, bl, palname), 0, 0); ctx.paint_with_alpha(k)
     light = 1 - 0.78 * winter_amount(T)
-    if not WIDE or 3.6<t<294:draw_formulas(ctx, t, ov)
+    if WIDE and t>3.6:draw_formulas(ctx,t,ov)
+    elif not WIDE and t<STOP[1]:draw_formulas(ctx,t,max(ov,smooth((t-STOP[0])/2)))
 
     # snow in the winters
     if pw["cold"] > 0.02:
@@ -1901,9 +1857,9 @@ def _render_frame(t):
     # the line
     has_line = T > 1943.2
     if has_line:
-        ts = sample_ts(cam, 1943.0, 380)
-        if t>=294: ts=np.unique(np.r_[ts,np.linspace(date_to_year("2026-10-18"),T,270)])
-        xs, ys = sx(cam, ts), line_y(cam, ts)
+        ts = chart.sample_ts(cam, 1943.0, 380)
+        xs, ys = chart.sx(cam, ts), chart.line_y(cam, ts)
+        chart.ground(ctx,cam,xs,ys,intro)
         q = 4
         gs = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // q, H // q)
         gc = cairo.Context(gs); gc.scale(1 / q, 1 / q)
@@ -1928,7 +1884,7 @@ def _render_frame(t):
         rows = [r for r in data()["rows"] if r["w"]>=4 and 1943<=r["t"]<=T]
         dot_ts = np.array([r["t"] for r in rows])
         ctx.set_source_rgba(*pal_color("core",T), .8*intro)
-        for x,y,r in zip(sx(cam,dot_ts),line_y(cam,dot_ts),rows):
+        for x,y,r in zip(chart.sx(cam,dot_ts),chart.line_y(cam,dot_ts),rows):
             ctx.arc(x,y,2+.3*max(r['w'],0),0,6.283);ctx.fill()
         hxp, hyp = float(xs[-1]), float(ys[-1])
     else:
@@ -1951,7 +1907,7 @@ def _render_frame(t):
         ctx.arc(hxp, hyp, 20 + 160 * (1 - boost), 0, 6.283); ctx.stroke()
     for bt in BEATS:                                   # big breakthroughs: particles of light burst out of the head
         dtb = t - bt["at"]
-        if not bt.get("major") or bt.get("late") or not (0 <= dtb < 1.8):
+        if not bt.get("major") or not (0 <= dtb < 1.8):
             continue
         rng = np.random.default_rng(int(bt["at"] * 10))
         mj = bt["major"]
@@ -1971,10 +1927,11 @@ def _render_frame(t):
             ctx.set_source_rgba(1, 0.96, 0.86, (0.1 + 0.2 * min(1.0, mj / 150)) * (1 - dtb / 0.12)); ctx.paint()
 
     for bt in BEATS:
-        if (bt.get("major",0)>=140 or bt.get("late")) and -.55<t-bt["at"]<2.5:
+        if bt.get("major",0)>=140 and -.55<t-bt["at"]<2.5:
             from lightning import nova
             nova(ctx,hxp,hyp,t-bt["at"],bt["major"],int(bt["at"]*100))
     echo_places=[]
+    relit={}
     # echoes: when a node fires, the earlier seeds it fulfils light up and a spark travels from each to the new node,
     # landing at the moment of the burst
     for bt in BEATS:
@@ -1984,7 +1941,7 @@ def _render_frame(t):
             de = t - (bt["at"] - 1.3) - 0.12 * k_
             if not (0 <= de < 5.2):
                 continue
-            x0, y0 = float(sx(cam, ty0)), float(line_y(cam, ty0))
+            x0, y0 = float(chart.sx(cam, ty0)), float(chart.line_y(cam, ty0))
             fade = 1 - float(smooth((de - 4.2) / 1.0))
             lit = float(smooth(de / 0.3)) * fade
             ctx.save(); ctx.translate(x0, y0); sc_ = 0.42 + 0.08 * math.sin(de * 6); ctx.scale(sc_, sc_); ctx.translate(-256, -256)
@@ -1993,10 +1950,13 @@ def _render_frame(t):
             ctx.set_source_rgba(*hx("#f2c14e"), (1 - ((de * 1.1) % 1.0)) * lit); ctx.set_line_width(2)
             ctx.arc(x0, y0, rr_, 0, 6.283); ctx.stroke()
             ctx.set_source_rgba(1, 0.97, 0.88, lit); ctx.arc(x0, y0, 6, 0, 6.283); ctx.fill()
-            if WIDE:
-                from wide_history import echo
+            from wide_history import echo
+            pinned = {"数学手稿":"722 篇手稿", "埃尔德什":"单位距离反例"}.get(lab0,lab0)
+            if pinned in chart.LABELS.values() and any(
+                chart.LABELS.get(b["label"])==pinned and b["close"]+.5<t for b in BEATS):
+                relit[pinned]=lit
+            else:
                 echo(ctx,echo_places,x0,y0,lab0,lit,26)
-            else:text(ctx, lab0, x0, y0 - 28 - 32 * (k_ % 2), 28, hx("#f2c14e"), lit, align="center")
             cxp, cyp = (x0 + hxp) / 2, min(y0, hyp) - 0.25 * abs(hxp - x0) - 60
             bez = lambda u: ((1 - u) ** 2 * x0 + 2 * (1 - u) * u * cxp + u * u * hxp, (1 - u) ** 2 * y0 + 2 * (1 - u) * u * cyp + u * u * hyp)
             u_p = float(smooth((de - 0.3) / (1.0 - 0.12 * k_)))
@@ -2023,24 +1983,13 @@ def _render_frame(t):
             ctx.save(); ctx.translate(x, y); ctx.scale(0.35, 0.35); ctx.translate(-256, -256)
             ctx.set_source_surface(glow_surface("#f3cf8e"), 0, 0); ctx.paint_with_alpha(pw["cold"] * (0.35 + 0.45 * fl)); ctx.restore()
 
-    # bottom time axis: the same squeeze as the line; its unit shrinks from years to months to days
     ax_y = cam["y_base"] + 78
-    ruler_a = intro * (0.0 if not has_line else 1.0)
-    if ruler_a > 0:
-        ctx.set_source_rgba(*pal_color("cream", T), 0.28 * ruler_a); ctx.set_line_width(1)
-        ctx.move_to(cam["x_left"], ax_y); ctx.line_to(min(W - 20, hxp + 20), ax_y); ctx.stroke()
-        for x, lab, lvl in ruler_ticks(cam):
-            ctx.set_source_rgba(*pal_color("cream", T), 0.5 * ruler_a); ctx.set_line_width(1)
-            ctx.move_to(x, ax_y); ctx.line_to(x, ax_y + (9 if lvl < 2 else 6)); ctx.stroke()
-            text(ctx, lab, x, ax_y + 36, 22 if lvl < 3 else 20, pal_color("cream", T), (0.62 if lvl else 0.8) * ruler_a, align="center")
+    chart.detail(ctx,t,cam)
 
     # the info window (top left): title, drawing / number / card, plain explanation; at the node it flies into the head
     for bt in BEATS:
         if not (bt["open"] - 0.2 <= t <= bt["close"] + 0.4) or ov > 0.5:
             continue
-        if bt.get("late"):
-            from continuation import side
-            side(ctx,bt,t)
         a_txt = float(smooth((t - bt["open"] - 0.3) / 0.4)) * (1 - float(smooth((t - bt["close"]) / 0.3)))   # old out, then new in
         y_end = WIN["desc_y"] + 190
         if a_txt > 0.01:
@@ -2103,22 +2052,13 @@ def _render_frame(t):
             ctx.rectangle(WIN["x"], WIN["y"], WIN["w"], y_end - WIN["y"]); ctx.stroke()
 
     # node labels and pictures
-    lab_boxes = []                                     # (x left, x right, baseline) of node names, so the count can step around them
     for bt in BEATS:
         dt = t - bt["at"]
         if has_line and -0.1 < dt < bt["close"] - bt["at"] + 2.0 and ov < 0.5:
             a = float(smooth(dt / 0.5)) * (1 - float(smooth((t - bt["close"] - 1.0) / 0.8))) * (1 - ov)
-            x, y = float(sx(cam, min(bt["year"], T))), float(line_y(cam, min(bt["year"], T)))
-            if WIDE:
-                from wide_history import live_name
-                live_name(ctx,bt,x,y,a*(1-smooth((t-bt["close"]-.22)/.6)),T)
-            elif bt.get("setback"):
-                text(ctx, bt["label"], x, y + 72, 34, hx(COLD_HEX), a * 0.95, align="center")
-            else:
-                lx = min(x + 30, W - 40)
-                e_ = text(ctx, bt["label"], lx, y + 54, 34, pal_color("cream", T), a, align="left" if x + 30 + 300 < W else "right")
-                if a > 0.05:
-                    lab_boxes.append((lx if x + 30 + 300 < W else lx - e_.x_advance, (lx + e_.x_advance) if x + 30 + 300 < W else lx, y + 54))
+            x, y = float(chart.sx(cam, min(bt["year"], T))), float(chart.line_y(cam, min(bt["year"], T)))
+            from wide_history import live_name
+            live_name(ctx,bt,x,y,a*(1-smooth((t-bt["close"]-.22)/.6)),T)
         if has_img(bt.get("image")) and not bt.get("card") and -0.1 < dt < 2.2 * BAR and ov < 0.5:
             a = float(smooth(dt / 0.6) * (1 - smooth((dt - 1.7 * BAR) / (0.5 * BAR))))
             if t > bt["close"]:
@@ -2128,37 +2068,11 @@ def _render_frame(t):
             pw_, ph_ = ps.get_width(), ps.get_height()
             ctx.set_source_surface(ps, W - pr_ - pw_, py0_ + (pmh_ - ph_) / 2 - 4 * dt + ((64 if WIDE else 92) if cd_on else 0)); ctx.paint_with_alpha(a * (1 - ov))
 
-    # kept labels: key nodes stay named on the line once their moment has passed (small, skipped if crowded)
-    cnt_y = hyp + 76                                   # the list steps below any node name in its way
-    for xl_, xr_, yl_ in sorted(lab_boxes, key=lambda b: b[2]):
-        if xr_ > min(hxp + 40, W - 380) - 10 and cnt_y - 50 < yl_ < cnt_y + 50:
-            cnt_y = yl_ + 56
-    fl = flash_layout(t, hxp, hyp, cnt_y + 52) if has_line and ov < 0.5 else []
-    fl_box = (min(hxp + 40, W - 380), fl[0][1] - 30, W, fl[-1][1] + fl[-1][3]) if fl else None
-    if WIDE and t<294 and has_line:
-        from wide_history import carried
-        carried(ctx,t,cam,T)
-    if not WIDE and has_line and ov < 0.5 and t<294:
-        taken = []
-        current = [bt["year"] for bt in BEATS if bt["at"] - 0.1 < t < bt["close"] + 1.5]
-        for ty, name in reversed(KEEP):
-            if ty > T - 0.02 or any(abs(ty - c) < 0.05 for c in current):
-                continue
-            x, y = float(sx(cam, ty)), float(line_y(cam, ty))
-            if x < cam["x_left"] + 10 or any(abs(x - px) < 110 and abs(y - py) < 46 for px, py in taken):
-                continue
-            if fl_box and fl_box[0] - 120 < x < fl_box[2] and fl_box[1] - 40 < y < fl_box[3]:
-                continue
-            taken.append((x, y))
-            cold = name.endswith("寒冬")
-            text(ctx, name, x + 10, y + 34, 24, hx(COLD_HEX) if cold else pal_color("cream", T), 0.55 * (1 - ov))
-
+    if has_line and ov<1:
+        chart.names(ctx,t,cam,echo_places,relit)
     if WIDE and ov<1:
         from wide_history import track
         track(ctx,t,ov)
-    if t>=294 and ov<1:
-        from continuation import labels
-        labels(ctx,t,cam,ov)
     # 请选择你的派别: Turing and von Neumann side by side
     for bt in BEATS:
         if bt.get("faction") and 0.3 <= t - bt["at"] < 4.2 and ov < 0.5:
@@ -2171,8 +2085,8 @@ def _render_frame(t):
 
     # flashes: the smaller breakthroughs pop into a list beside the head, more and more often
     if has_line and ov < 0.5:
-        for f, y, a, h_ in flash_layout(t, hxp, hyp, cnt_y + 52):
-            x0 = 1486 if WIDE else min(hxp + 40, W - 380)
+        for f, y, a, h_ in flash_layout(t):
+            x0 = 1486 if WIDE else 696
             age = t - f["t"]
             gold = hx("#f2c14e")
             text(ctx, f["dl"], x0, y, 22, gold, 0.9 * a, font=LATIN)
@@ -2193,16 +2107,14 @@ def _render_frame(t):
                 if not (0 <= ag < 1.1):
                     continue
                 fade = 1 - float(smooth((ag - 0.8) / 0.3))
-                x0s, y0s = float(sx(cam, ys_)), float(line_y(cam, ys_))
-                x1s, y1s = float(sx(cam, f["year"])), float(line_y(cam, f["year"]))
+                x0s, y0s = float(chart.sx(cam, ys_)), float(chart.line_y(cam, ys_))
+                x1s, y1s = float(chart.sx(cam, f["year"])), float(chart.line_y(cam, f["year"]))
                 cxs, cys = (x0s + x1s) / 2, min(y0s, y1s) - 0.2 * abs(x1s - x0s) - 40
                 bz = lambda u: ((1 - u) ** 2 * x0s + 2 * (1 - u) * u * cxs + u * u * x1s, (1 - u) ** 2 * y0s + 2 * (1 - u) * u * cys + u * u * y1s)
                 ctx.save(); ctx.translate(x0s, y0s); ctx.scale(0.26, 0.26); ctx.translate(-256, -256)
                 ctx.set_source_surface(glow_surface("#ffd978"), 0, 0); ctx.paint_with_alpha(0.85 * fade); ctx.restore()
-                if WIDE:
-                    from wide_history import echo
-                    echo(ctx,echo_places,x0s,y0s,lab_,.85*fade,22)
-                else:text(ctx, lab_, x0s, y0s - 22 - 26 * (k_ % 2), 22, gold, 0.85 * fade, align="center")
+                from wide_history import echo
+                echo(ctx,echo_places,x0s,y0s,lab_,.85*fade,22)
                 u_ = float(smooth(ag / 0.7))
                 ctx.set_source_rgba(*gold, 0.28 * fade); ctx.set_line_width(1.4)
                 for j in range(31):
@@ -2214,7 +2126,7 @@ def _render_frame(t):
                     ctx.set_source_surface(glow_surface("#ffe7b0"), 0, 0); ctx.paint_with_alpha(0.9); ctx.restore()
                     ctx.set_source_rgba(1, 0.98, 0.92, 1.0); ctx.arc(px_, py_, 3.5, 0, 6.283); ctx.fill()
             if age < 0.7:                              # a small ring on the line where it happened
-                px, py = float(sx(cam, f["year"])), float(line_y(cam, f["year"]))
+                px, py = float(chart.sx(cam, f["year"])), float(chart.line_y(cam, f["year"]))
                 ctx.set_source_rgba(*(gold if f["tag"] else pal_color("core", T)), 0.9 * (1 - age / 0.7)); ctx.set_line_width(2)
                 ctx.arc(px, py, 6 + 44 * float(smooth(age / 0.7)), 0, 6.283); ctx.stroke()
 
@@ -2247,7 +2159,7 @@ def _render_frame(t):
         a = float(smooth(t / 0.3)) * (1 - float(smooth((t - 2.8) / 0.5)))
         gs_, gw_, gh_, gb_ = glow_text("一条线，走过 AI 的 83 年", 56, "#efe3c6", True)
         ctx.set_source_surface(gs_, ((1029 if WIDE else W/2) - gw_/2), (0.34 if WIDE else 0.62) * H - gb_); ctx.paint_with_alpha(a)
-    if not WIDE:text(ctx, "AI 发展", cam["x_left"] - 40, cam["y_base"] - 300, 24, pal_color("cream", T), 0.4 * intro * (1 if has_line else 0)*(1-ov))
+    if not WIDE and t>3.6:text(ctx, "AI 发展", cam["x_left"], cam["y_top"]+98, 24, pal_color("cream", T), 0.45*intro*(1-ov))
 
     # the stop before ChatGPT
     if STOP[0] <= t < STOP[1] + 0.2:
@@ -2312,13 +2224,12 @@ def _render_frame(t):
         finale(ctx,t,cam,ov)
         return s
     if ov > 0.01 and has_line:
-        from continuation import final_graph
-        final_graph(ctx,t,cam,ov)
+        chart.final_tags(ctx,t,cam,ov)
     if ov > 0.5 and has_line and t >= OVERVIEW[1]:   # 1943 -> GPT-3.5: 79 years; GPT-3.5 -> today: 1477 days
         a1 = float(smooth((t - OVERVIEW[1]) / 0.4))                       # on the beat after the pull-back
         a2 = float(smooth((t - snap(OVERVIEW[1] + BEAT, half=False)) / 0.4))
         yb = ax_y + 84
-        x0b, xkb, xtb = float(sx(cam, 1943.95)), float(sx(cam, date_to_year("2022-11-30"))), float(sx(cam, STORY_END))
+        x0b, xkb, xtb = float(chart.sx(cam, 1943.95)), float(chart.sx(cam, date_to_year("2022-11-30"))), float(chart.sx(cam, STORY_END))
         cream, gold = pal_color("cream", T), hx("#f2c14e")
         def brace(xa, xb, col, a):
             ctx.set_source_rgba(*col, a); ctx.set_line_width(2)
@@ -2326,8 +2237,8 @@ def _render_frame(t):
         brace(x0b, xkb - 6, cream, 0.7 * a1)
         text(ctx, "1943 → GPT-3.5：79 年", (x0b + xkb) / 2, yb + 46, 32, cream, 0.9 * a1, align="center")
         if a2 > 0:
-            ts_ = np.linspace(date_to_year("2022-11-30"), STORY_END, 160)  # the last stretch of the line, picked out in gold
-            xs_, ys_ = sx(cam, ts_), line_y(cam, ts_)
+            ts_ = chart.sample_ts(cam, GPT35, 160)  # the last stretch of the line, picked out in gold
+            xs_, ys_ = chart.sx(cam, ts_), chart.line_y(cam, ts_)
             ctx.set_source_rgba(*gold, 0.9 * a2); ctx.set_line_width(7)
             ctx.move_to(float(xs_[0]), float(ys_[0]))
             for x_, y_ in zip(xs_[1:], ys_[1:]):
@@ -2352,7 +2263,7 @@ def _render_frame(t):
             ctx.set_source_surface(gs_, cx0 + e.x_advance - 22, y - gb_ + 6); ctx.paint_with_alpha(a)
         if t >= QUESTION_T:
             a = float(smooth((t - QUESTION_T) / 0.6))
-            gs_, gw_, gh_, gb_ = glow_text("下一次，还要多久？", 62, "#fff4d8", True)
+            gs_, gw_, gh_, gb_ = glow_text("下一次，还要多久？", 55, "#fff4d8", True)
             ctx.set_source_surface(gs_, cx0 - 31, cy0 + cdy * len(CLOSING) + 50 - gb_); ctx.paint_with_alpha(a)
     if t >= FADE[0]:
         ctx.set_source_rgba(0, 0, 0, float(smooth((t - FADE[0]) / (FADE[1] - FADE[0])))); ctx.paint()

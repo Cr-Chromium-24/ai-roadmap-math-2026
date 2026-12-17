@@ -51,7 +51,7 @@ def guides():
     import mathematics as m
     c.install();h=c.h
     file=base/'docs/数学篇.md'
-    lines=['# AI 数学这一年','', '2026 年 1 月 1 日至 12 月 16 日。时间码对应每个节点的开场。图中的横向间距根据事件密度调整，同一天的顺序只为便于观看。', '',
+    lines=['# AI 数学这一年','', '2026 年 1 月 1 日至 12 月 16 日。时间码对应每个节点的开场。横轴按公历日等距排列，同日成果共用光点。曲线以每 60 天和截止日为采样点，连接累计叙事权重，示意全年节奏。', '',
            '表中三位数对应 [752 份手稿索引](2026-manuscripts.csv) 的组号。每组可能含多篇手稿，形式化证明的覆盖范围须查该组的说明。手稿中的研究结论按作者所述列出。文中的独立复核指核对指定的 Lean 命题。学界对定理含义、归属和奖项的判断另有程序。','',
            '## 时间线与出处','','| 片中 | 公布日期 | 节点与内容 | 相关进展 | 查证 |','|---|---|---|---|---|']
     for b in m.DATA:
@@ -65,8 +65,7 @@ def guides():
     '5. 11 月 20 日的时间点采用 Alpöge 公告日。MIT 的独立复核记录同时给出检查步骤与已知局限。11 月 24 日的欧氏张量几何与 12 月 12 日的算术张量几何对应两批不同的公开手稿。后者英文名为 Arithmetic tensor geometry。',
     '6. 12 月 7 日公布的是命题。12 月 12 日独立复核团队收到证明文件。[41 条命题及其复核入口](41-statements.csv) 可逐项查阅。OpenAI 同日在另一个项目中公开的论文署期多为 12 月 11 日。成片统一用项目发布记录的日期。'])
     file.write_text('\n'.join(lines)+'\n')
-    event_refs=['history','claude','g6,black','genie','rh,nature','history,ams','history,379','ams','history,381','sky','g63','history,382','382,vsch','383,384,vabc,claims','385,vbeal','tao']
-    lines=['# AI 发展路线图','', '完整时间线从 1943 年到 2026 年 12 月 16 日。片中可以用支持章节的播放器直接跳转。', '',
+    lines=['# AI 发展路线图','', '完整时间线从 1943 年到 2026 年 12 月 16 日。片中可以用支持章节的播放器直接跳转。主图为近期事件保留较多横向空间，局部刻度按日历推进。曲线高度示意入选事件的影响。', '',
            '## 两次突破之间','', '| 起点 | 终点 | 相隔 |','|---|---|---:|']
     for n1,d1,n2,d2 in [
        ('ChatGPT（GPT-3.5）','2022-11-30','本片截止日',c.TODAY),
@@ -76,15 +75,13 @@ def guides():
        ('黎曼猜想','2026-11-20','算术张量几何','2026-12-12'),
        ('欧氏张量几何','2026-11-24','算术张量几何','2026-12-12')]:
         lines.append(f'| {n1} · {d1} | {n2} · {d2} | {c.days(d1,d2)} 天 |')
-    lines+=['','日期按两个公历日期直接相减，不重复计入起始日。片头 83 年与 1943 至 2022 年的 79 年按年份差计算。','','## 原片之后的主要节点','','| 片中 | 日期 | 画面 | 资料 |','|---|---|---|---|']
+    lines+=['','日期按两个公历日期直接相减，不重复计入起始日。片头 83 年与 1943 至 2022 年的 79 年按年份差计算。','','## 原片之后的主要节点','','表中时间是主节点亮起的时刻。下方章节索引从事件窗出现时算起，提前两个节拍。','','| 片中 | 日期 | 画面 | 资料 |','|---|---|---|---|']
     late=[b for b in h.BEATS if b.get('late')]
-    assert len(late)==len(event_refs)
-    for b,ref in zip(late,event_refs):
+    for b in late:
+        ref=b['ref']
         lines.append(f"| {stamp(b['at'])} | {h.date_label(b['year'])} | **{b['label']}**<br>{b['desc']} | {links(ref)} |")
     lines+=['','## 曲线旁的新闻','', '| 日期 | 新闻 | 内容 | 来源 |','|---|---|---|---|']
-    codes=['history','oa','ams','google','oa','google','google','code','gene','google','oa','black','google','google','chip','quant','history','379','planets','short','ams','google','joint','claims','nano','kin','google','382','383','ds','skydive','lyria','decision']
-    assert len(codes)==len(c.FLASH)
-    for (d,title,info,_),code in zip(c.FLASH,codes):
+    for d,title,info,_,code in c.FLASH:
         lines.append(f'| {d} | {title} | {info} | {links(code)} |')
     lines+=['','## 章节索引','', '历史段保留上游的[里程碑表与出处](../ai_history/milestones.csv)。原始数据的权重用于构图，新增的光效权重用于叙事。','']
     lines+=['- '+stamp(t)+'　'+title for t,title in get('full')[0]]

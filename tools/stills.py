@@ -5,7 +5,7 @@ from PIL import Image
 from io import BytesIO
 base=Path(__file__).resolve().parent.parent
 src=Path(sys.argv[1]) if len(sys.argv)>1 else base/'build'
-for name,shots in [('AI-Roadmap-1943-2026',[46.5,126.7,197,341.81,439.4]),('AI-Mathematics-2026',[63,140,260.1,269,362])]:
+for name,shots in [('AI-Roadmap-1943-2026',[46.5,126.7,197,326.3,363]),('AI-Mathematics-2026',[63,140,260.1,269,440])]:
     movie=src/(name+'.mp4')
     if not movie.is_file():continue
     sheet=Image.new('RGB',(5*324+4*9,576),(23,19,13))

@@ -58,7 +58,7 @@ def run():
     lst=out/(a.mode+'.txt')
     lst.write_text(''.join(f"file '{p.name}'\n" for p in parts))
     dest=out/('AI-Roadmap-1943-2026.mp4' if a.mode=='full' else 'AI-Mathematics-2026.mp4')
-    sp.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-17:TP=-1.5:LRA=11','-c:a','aac','-ar','48000','-b:a','192k','-movflags','+faststart',str(dest)],check=True)
+    sp.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(wav),'-map','0:v','-map','1:a','-c:v','copy','-af',f'loudnorm=I=-17:TP=-1.5:LRA=11,aresample=48000,apad,atrim=end_sample={frames*1600},asetpts=N/SR/TB','-c:a','aac','-ar','48000','-b:a','192k','-movflags','+faststart',str(dest)],check=True)
     verify=json.loads(sp.check_output(['ffprobe','-loglevel','error','-show_streams','-of','json',str(dest)]))['streams']
     assert int(verify[0]['nb_frames'])==frames
     import chapters

@@ -15,7 +15,7 @@ def strips(src):
 old,new=sys.argv[1:]
 canvas=Image.new('RGB',(2376,798),'#100f0e')
 draw=ImageDraw.Draw(canvas)
-for j,(x,label,src) in enumerate([(170,'原版',old),(1260,'修订版',new)]):
+for j,(x,label,src) in enumerate([(170,'前一版',old),(1260,'修订版',new)]):
     draw.text((x+24,24),label,font=font(36,True),fill='#ffe4a6',anchor='lt')
     for i,strip in enumerate(strips(src)):
         y=96+98*i

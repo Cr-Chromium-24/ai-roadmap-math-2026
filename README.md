@@ -6,18 +6,20 @@
 
 | 影片与画幅 | 有背景音乐 | 无背景音乐 |
 |---|---|---|
-| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Roadmap-Horizontal-FX.mp4) |
-| AI 发展路线图 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Roadmap-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Roadmap-Vertical-FX.mp4) |
-| 2026 AI 数学 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Mathematics-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Mathematics-Horizontal-FX.mp4) |
-| 2026 AI 数学 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Mathematics-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17/AI-Mathematics-Vertical-FX.mp4) |
+| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Horizontal-FX.mp4) |
+| AI 发展路线图 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-FX.mp4) |
+| 2026 AI 数学 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-FX.mp4) |
+| 2026 AI 数学 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-FX.mp4) |
 
-[查看全部成片和校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17) · [《星火》与《临界线》的配乐工程](music/README.md) · [上一版竖屏原片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.16)
+[查看全部成片和校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.1) · [《星火》与《临界线》的配乐工程](music/README.md) · [前一版八支成片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17)
 
 横屏为 1920 × 1080，竖屏为 1080 × 1920。全部采用 30 fps、H.264 视频、48 kHz 双声道 AAC 和中文章节。两个画幅独立构图，共用分镜时间。两种声音版本均有提示音与爆炸音效，无旁白。含短暂强光和闪烁。
 
+[对照两部影片的新旧曲线](docs/curve-comparison.jpg) · [对照发展史前后的三个镜头](docs/roadmap-cards.jpg)
+
 ## 一条线，83 年
 
-**AI 发展路线图** · 07:23.67 · 76 章 · 72 个主节点 · [完整时间线及资料](docs/完整版.md)
+**AI 发展路线图** · 06:06.37 · 71 章 · 67 个主节点 · [完整时间线及资料](docs/完整版.md)
 
 ![横版中的寒冬、AlexNet、张量几何与总览](docs/AI-Roadmap-16x9.jpg)
 
@@ -28,7 +30,9 @@
 
 </details>
 
-第二期原始分镜止于 10 月 18 日。新版继续追踪形式化证明、科学研究、模型及应用。片尾以 2022 年 11 月 30 日 ChatGPT 上线为基准，计算到 2026 年 12 月 16 日共 1477 天。
+第二期原始分镜止于 10 月 18 日。手稿墙之后，11 个主节点以每小节 3.866 秒的节奏登场，从第一个节点亮起到拉远共 42.526 秒。另有 38 条快讯沿用前段的滚动列表。主镜头统一使用左侧事件窗、飞入曲线的图解和回溯弧线。配乐《星火》和提示音按新的画面时间重新编排。
+
+主图保留两次寒冬的回落，在 GPT-3.5 出场前的停顿中拉远。后段为近几年逐渐增加横向空间，右侧加速上升的轨迹由同一组转折点绘制。局部时间轴标出年月日。片尾以 2022 年 11 月 30 日 ChatGPT 上线为基准，计算到 2026 年 12 月 16 日共 1477 天。
 
 9 月 8 日公开的带外力 NS 解答到 11 月 20 日的黎曼猜想形式化证明公告，隔了 73 天。再过 4 天，欧氏张量几何公开。12 月 12 日公开的算术张量几何把这套方法带入数论，距黎曼公告 22 天。
 
@@ -36,20 +40,20 @@
 
 **AI 数学这一年** · 07:27.33 · 63 章 · 53 个数学节点与 8 个独立镜头 · [逐项出处](docs/数学篇.md)
 
-![横版的单位距离、NS、黎曼零点与张量几何](docs/AI-Mathematics-16x9.jpg)
+![横版的单位距离、NS、黎曼零点与年终总览](docs/AI-Mathematics-16x9.jpg)
 
 <details>
 <summary>查看竖屏画面</summary>
 
-![单位距离、流体、黎曼节点、零点与算术张量几何](docs/AI-Mathematics-2026.jpg)
+![单位距离、流体、黎曼节点、零点与年终总览](docs/AI-Mathematics-2026.jpg)
 
 </details>
 
-本次修订将同日事件归入一组，底部日期固定在当日首个节点，金色短线标出同日范围。07:09 开始拉远时，保留的日期沿曲线同步移动，新增日期等到间距足够才淡入。手稿撤回段保留历史最高点作为纵轴上限，避免整条曲线在节点交接时跳高。
+从 1 月 1 日到 12 月 16 日，横轴上每一天占相同宽度。片头、正文与片尾共用这一组位置。10 月 6 日的 12 个节点按顺序讲解，共用一个光点，月份刻度始终固定。曲线按 60 天的间隔和截止日采样，再用保形分段三次插值连接累计权重。
 
-[查看 07:09 至 07:12 的时间轴修复前后对比](docs/Math-axis.jpg)
+[查看 07:09 至 07:12 的刻度对比](docs/Math-axis.jpg)
 
-数学篇按公布时间推进。同日的多项结果依次展开。图线高度和光点大小体现叙事权重。流体与高维几何镜头使用示意图，零点专场按实际虚部近似值作图。数学稿件的主张、机器核查记录和评奖状态分开说明。
+数学篇按公布时间推进。同日的多项结果依次展开。两片的曲线和光点体现所选事件的叙事权重，前缓后陡的形状仅用于示意，不能据此估算 AI 能力的增长率。流体与高维几何镜头使用示意图，零点专场按实际虚部近似值作图。数学稿件的主张、机器核查记录和评奖状态分开说明。
 
 - [752 份手稿及原文链接](docs/2026-manuscripts.csv) 按 380 组成果整理，含各组的形式化覆盖说明入口。
 - [41 条 Lean 命题与检查结果入口](docs/41-statements.csv) 对应 12 月 7 日 Alpöge 等人公开的陈述。
@@ -63,7 +67,7 @@
 python3 make_editions.py
 ```
 
-这个命令会生成四个画面版本、两首配乐与八支带章节的 MP4，并执行时间轴、音画与章节检查。视频和 SHA-256 校验文件保存在 `build/editions/`。如果已经下载了上个版本的竖屏发展史，可用 `--existing-roadmap 路径.mp4` 直接复用该文件。本次发布的竖屏发展史音效版与上版逐字节相同。
+这个命令会生成四个画面版本、两首配乐与八支带章节的 MP4，并执行时间轴、音画与章节检查。视频和 SHA-256 校验文件保存在 `build/editions/`。已有前一版渲染缓存时，请使用 `python3 make_editions.py --redo` 重新生成，旧片长度与新配乐不同。
 
 单独生成一个画幅或修改音轨时，可以分别运行以下命令。
 
@@ -79,11 +83,12 @@ python3 tools/check_axis.py
 | 要改的内容 | 对应文件 |
 |---|---|
 | 1943 年起的事件与原始渲染器 | [ai_history_film.py](manim/scenes/ai_history_film.py) |
+| 发展史曲线、两个视野与时间刻度 | [history_axis.py](manim/scenes/history_axis.py) |
 | 追加新闻、片尾、节点和强度 | [continuation.py](manim/scenes/continuation.py) |
 | 数学篇逐条文案与强度 | [math_2026.psv](ai_history/math_2026.psv) |
 | 数学篇曲线和特写 | [mathematics.py](manim/scenes/mathematics.py) 与 [motifs.py](manim/scenes/motifs.py) |
 | 横屏构图、特写与总览 | [wide_history.py](manim/scenes/wide_history.py) 与 [wide_math.py](manim/scenes/wide_math.py) |
-| 数学篇日期刻度与缩放 | [calendar_axis.py](manim/scenes/calendar_axis.py) 与 [逐帧检查](tools/check_axis.py) |
+| 数学篇公历横轴与权重采样 | [calendar_axis.py](manim/scenes/calendar_axis.py) 与 [逐帧检查](tools/check_axis.py) |
 | 乐谱、演奏与混音 | [score.py](music/score.py)、[studio.py](music/studio.py) 与 [make_editions.py](make_editions.py) |
 | 电弧、粒子、扩散波和声音 | [lightning.py](manim/scenes/lightning.py) 与 [sound.py](manim/scenes/sound.py) |
 

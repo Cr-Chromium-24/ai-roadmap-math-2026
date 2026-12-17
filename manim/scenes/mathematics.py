@@ -1,11 +1,11 @@
-"""The 2026 mathematics film. Discrete event positions decongest publication dates.
+"""The 2026 mathematics film. Every calendar day has equal horizontal width.
 The vertical scale is an editorial weight, not a count or calibrated capability score.
 """
 import bisect,csv,datetime,math,random,os
 from functools import lru_cache
 from pathlib import Path
 import numpy as np,cairo
-from scipy.interpolate import PchipInterpolator
+from calendar_axis import Ruler,SPAN
 import ai_history_film as h
 import motifs as m
 from lightning import halo,nova
@@ -38,10 +38,7 @@ for i,b in enumerate(DATA):
         turns.append(b['out']+b['hold']-.38)
     nodes.append(nodes[-1]+(8.+power**.92 if power else -31.))
 n=len(DATA)
-ps=PchipInterpolator(np.arange(n+1),nodes)
-from calendar_axis import Ruler
-ruler=Ruler(DATA,73.,600.,899.,25)
-peak=np.maximum.accumulate(nodes)
+ruler=Ruler(DATA,nodes)
 times=[b['start'] for b in DATA]
 duration=round((end+18.1)*30)/30
 cues+=[(2.1,65),(end+1.2,97)]
@@ -122,55 +119,11 @@ def heading(c,b,t):
         aa=ease((local-.28-.21*i)/.45)*a
         word(c,note,x,548+61*i+(1-aa)*14,30,CREAM if i else col,aa,CJK,452)
     return f,mini
-def coord(x,cur,ov=0):
-    x=np.asarray(x)
-    xx=ruler.project(x,cur,ov)
-    yy=1504-(590+170*ov)*(np.maximum(ps(x),0)/max(485,ps(cur),peak[math.floor(cur)]))**(1.12+.08*ov)
-    return xx,yy
-def linepos(k,cur,ov):
-    x,y=coord(k,cur,ov)
-    return float(x),float(y)
-def curve(c,t,cur,ov=0):
-    indices=np.linspace(0,max(cur,.0001),max(30,int(15*cur)))
-    xy=list(zip(*coord(indices,cur,ov)))
-    head=xy[-1];x,y=head
-    line_glow(c,xy)
-    radius=112+13*sin(t*2)
-    halo(c,x,y,radius,G,.78);halo(c,x,y,40,P,.92);dot(c,x,y,7,P)
-    c.set_source_surface(h.streak_surface('#ffd978'),x-450,y-12);c.paint_with_alpha(.88)
-    ruler.draw(c,cur,ov,1581)
-    marks=DATA[:int(cur)]
-    positions=list(zip(*coord(np.arange(len(marks)+1),cur,ov)))
-    a=1-ov
-    for b in marks:
-        xx,yy=positions[b['i']+1]
-        col=AZURE if b['power']==0 else G if b['power']>=125 else CREAM
-        dot(c,xx,yy,3.+min(7,b['power']*.016),col,.98,.57)
-    if a>0:
-        placed=[]
-        ranked=sorted(marks,key=lambda b:(b['cut']!='-',b['power'],b['i']),reverse=True)
-        for b in ranked:
-            i=b['i']+1
-            if t < b["out"]:continue
-            if cur>10 and b['power']<115 and i<cur-3:continue
-            xx,yy=positions[i]
-            size=27 if b['power']>=140 else 25
-            width=min(216,len(b['label'])*size)
-            # Align older annotations below and to the right of the line when the left margin runs out.
-            right=xx<width+65
-            if right:
-                tx=xx+width/2+24;ty=yy+43
-                if ty>1540:ty=1537
-            else:tx=xx-width/2-23;ty=yy-18
-            if any(abs(ty-py)<46 and abs(tx-px)<(width+w)*.5+12 for px,py,w in placed):continue
-            if ty<928 and tx<165:continue
-            aa=a*ease((t-b['out'])/.46)
-            col=G if b['power']>=195 else CREAM
-            path(c,[(xx,yy),(xx+(21 if right else -21),ty-7)],col,.52*aa,1.5)
-            word(c,b['label'],tx,ty,size,col,(.95 if b['power']>=150 else .76)*aa,CJK,width)
-            placed.append((tx,ty,width))
-    caption(c,'AI 数学',48,956,23,CREAM,.44*(1-ov))
+def curve(c,t,cur):
+    x,y=ruler.draw(c,t,ruler.day(cur),cur)
+    c.set_source_surface(h.streak_surface('#ffd978'),x-450,y-12);c.paint_with_alpha(.8)
     return x,y
+
 def node(c,t,b):
     a=t-b['start']
     fly,mini=heading(c,b,t)
@@ -188,21 +141,7 @@ def node(c,t,b):
             ring=18+(91+power*.47)*(1-exp(-dt*2.47))
             circ(c,x,y,ring,G,max(0,.85-dt*.63),2.8)
     else:halo(c,x,y,133,AZURE,.55)
-    if dt>=0:
-        al=ease(dt/.56)*(1-ease((t-b['out']+.32)/.32))
-        path(c,[(x+10,y+7),(x+42,y+42),(x+68,y+42)],P,.82*al,1.5)
-        caption(c,b['label'],x+38,y+93,35 if power>=140 else 32,CREAM,al,True)
-        if power>=140:caption(c,'◆  '+b['area'],x+41,y+144,25,G,al)
-    if b['i']>=5 and b['power']!=0:
-        # Only the last milestones, whispering below the live node. On crowded release days
-        # this preserves a short, readable history of discoveries in the same branch.
-        for k,old in enumerate(reversed(DATA[max(0,b['i']-3):b['i']])):
-            if old['date']!=b['date'] and b['i']<16:continue
-            yy=1174+69*k
-            if y+187>yy:continue
-            aa=.69*ease(a/.6)*(1-ease((t-b['out']+.41)/.4))
-            caption(c,old['date'].replace('-','.'),728,yy,23,G,aa,False,'left',LAT)
-            word(c,old['label'],904,yy,26,CREAM,aa,CJK,213)
+    ruler.focus(c,t,b,x,y,ease(a/.44)*(1-ease((t-b['out']+.4)/.4)))
     # A second series of events lifts from the foot of the chart, as in the original's formula track.
     alpha=ease(a/.64)*(1-ease((t-b['out']+.62)/.6))
     if b['i']>0 and b['day']==DATA[b['i']-1]['day']:
@@ -311,22 +250,12 @@ def prologue(c,t):
     glow(c,'2026',540,416,167,a,'#fff5de')
     glow(c,'AI 数学这一年',540,597,89,a,'#f5cd74',bold=True)
     word(c,'从一道整除题，到开创新的数学工具',540,742,39,P,ease((t-.88)/.72),CJK,929)
-    # Trace a compact overview, then zoom back to the first point.
-    f=ease((t-.42)/3.52)
-    pts=[]
-    for i in range(1+int(480*f)):
-        u=i/480
-        pts.append((84+895*u,1484-514*(.14*u+.86*(ps(u*n)/ps(n))**1.91)))
-    line_glow(c,pts)
-    for i in range(0,len(pts),9):
-        dot(c,*pts[i],3.8,P,.86,.71)
-    halo(c,*pts[-1],140,G,.97);dot(c,*pts[-1],7,P)
-    caption(c,'01.01',86,1576,33,P,.78*a,False,'left',LAT)
-    caption(c,'12.16',982,1576,33,P,.78*a,False,'right',LAT)
-    word(c,'曲线按事件推进，光点越亮，代表影响越大。',540,1766,27,CREAM,.65*a,CJK,971)
+    f=ease((t-.37)/3.78)
+    ruler.draw(c,t,SPAN*f,n,labels=False,alpha=a)
+    word(c,'横轴按天等距，曲线示意入选成果的累计影响。',540,1766,31,CREAM,.89*a,CJK,967)
 def overview(c,t):
     u=t-end;ov=ease(u/2.5)
-    x,y=curve(c,t,n,ov)
+    x,y=curve(c,t,n+ov)
     a=ease((u-1.2)/1.05)
     glow(c,'2026.12.16',1017,205,89,a,'#fff3da','right')
     glow(c,'数学，走了多远？',68,360,58,a,'#ffdea2','left',True)
@@ -334,18 +263,6 @@ def overview(c,t):
         aa=ease((u-3.4-1.89*j)/.52);yy=463+70*j
         caption(c,l,69,yy,34,CREAM,aa)
         glow(c,r,716,yy,47,aa,'#f7c96e','right',True)
-    last=1518.
-    for b in DATA:
-        if b['label'] not in ['本原集','单位距离反例','雅可比猜想反例','高维球堆积','千禧年难题','数学手稿墙','黎曼猜想','欧氏张量几何','算术张量几何','沙努尔猜想','比尔猜想']:continue
-        xx,yy=linepos(b['i']+1,n,ov)
-        xx,yy=float(xx),float(yy)
-        x1=max(200,xx-22); y1=min(last-46,yy-52)
-        if b['label']=='本原集':y1-=22
-        if b['label']=='单位距离反例':y1=last-49
-        last=y1
-        aa=ease((u-2-b['i']*.052)/.48)
-        path(c,[(xx,yy),(x1,y1+9)],M,.6*aa,1.3)
-        word(c,b['label'],x1-71,y1,25,G if b['power']>=210 else P,aa,CJK,170)
     word(c,'OpenAI 数学目录截至今日收录 752 份手稿，分为 380 组。',540,1735,31,P,a,CJK,955)
     word(c,'机器核查、同行评议与授奖分别进行。',540,1804,29,CREAM,.73*a,CJK,965)
 def frame(t):

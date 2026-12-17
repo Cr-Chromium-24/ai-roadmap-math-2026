@@ -1,8 +1,8 @@
 """Render four picture masters, mix two soundtracks and package eight chaptered MP4s."""
 from pathlib import Path
-import argparse,hashlib,subprocess as sp,sys,shutil
+import argparse,hashlib,subprocess as sp,sys,shutil,json
 HERE=Path(__file__).resolve().parent
-titles={'full':('AI-Roadmap','1943-2026','AI 发展路线图 · 1943—2026','星火',13310),
+titles={'full':('AI-Roadmap','1943-2026','AI 发展路线图 · 1943—2026','星火',10991),
         'math':('AI-Mathematics','2026','AI 数学这一年','临界线',13420)}
 def run(*args):
     sp.run([str(x) for x in args],check=True)
@@ -34,7 +34,7 @@ def checksums(dest):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',type=Path,default=HERE/'build')
-    parser.add_argument('--existing-roadmap',type=Path,help='Use the previous 9:16 roadmap MP4 unchanged.')
+    parser.add_argument('--existing-roadmap',type=Path,help='Reuse a current-cut 9:16 master with the matching timeline.')
     parser.add_argument('--redo',action='store_true')
     args=parser.parse_args()
     root=args.out.resolve()
@@ -50,6 +50,11 @@ def main():
             elif not movie.exists() or args.redo:
                 flags=['--landscape'] if orient=='Horizontal' else []
                 run(sys.executable,HERE/'render.py',mode,'--out',root,*flags,*(['--redo'] if args.redo else []))
+            meta=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0',
+                    '-show_entries','stream=nb_frames,width,height','-of','json',str(movie)]))['streams'][0]
+            shape=(1920,1080) if orient=='Horizontal' else (1080,1920)
+            if (meta['width'],meta['height'])!=shape or int(meta['nb_frames'])!=titles[mode][-1]:
+                parser.error(f'{movie} does not match this cut. Rebuild with --redo and omit --existing-roadmap.')
             target=dest/f'{stub}-{orient}-FX.mp4'
             if movie!=target:shutil.copyfile(movie,target)
             media[mode,orient]=target

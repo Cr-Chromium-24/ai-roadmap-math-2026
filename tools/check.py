@@ -3,6 +3,9 @@ from pathlib import Path
 import csv,sys,subprocess as sp,json
 root=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(root/'manim/scenes'))
+sys.path.insert(0,str(root))
+from music.score import score
+from make_editions import titles
 import chapters,continuation as co,mathematics as m
 co.install()
 h=co.h
@@ -10,7 +13,15 @@ def check():
     assert h.clock_str(h.story(h.DURATION-1))[0]=='2026.12.16'
     assert co.days('2022-11-30',co.TODAY)==1477
     assert [rhs for lhs,rhs in h.CLOSING[-4:]]==['111 天','73 天','4 天','22 天']
-    assert len(h.BEATS)==72, len(h.BEATS)
+    assert len(h.BEATS)==67, len(h.BEATS)
+    for mode in ('math','full'):
+        notes,total=score(mode)
+        assert round(total*30)==titles[mode][-1]==round(chapters.get(mode)[1]*30)
+        if mode=='full':
+            drums=[e.at for e in notes if e.instrument=='drum']
+            for b in h.BEATS:
+                if b.get('late'):
+                    assert min(abs(t-b['at']) for t in drums)<1/30,b['label']
     for b in h.BEATS:
         assert abs(h.story(b['at'])-b['year'])<1e-5,b['title']
     for b in m.DATA:
@@ -38,7 +49,7 @@ def check():
         assert a['sample_rate']=='48000'
         assert abs(float(v['start_time'])-float(a['start_time']))<.002
         assert a['codec_name']=='aac' and a['channels']==2
-        assert int(v['nb_frames'])==round(dur*30) and abs(float(a['duration'])-dur)<.08
+        assert int(v['nb_frames'])==round(dur*30) and abs(float(a['duration'])-dur)<.002
         assert len(report['chapters'])==len(ev)
         for ch,(t,name) in zip(report['chapters'],ev):
             assert abs(float(ch['start_time'])-t)<.002 and ch['tags']['title']==name

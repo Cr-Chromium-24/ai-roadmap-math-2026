@@ -41,16 +41,15 @@ HISTORY=[
  (229.366,'CFaG','thaw',.76),
  (244.81,'aGFCdFex','engine',.96),
  (275.74,'Fsa','summit',1.0),
- (287.323,'dFs','tide',.81),
- (298.921,'aCeFGde','orbit',.74),
- (325.983,'CGrF','summit',1.0),
- (341.447,'DGbDaF','flight',.92),
- (364.643,'CsdG','tide',.69),
- (378.174,'ADeaFGxCs','summit',1.0),
- (411.035,'FrGs','thaw',.74),
- (426.499,'aFs','after',.51),
- (437.1305,'C','end',.49),
- (443.6666667,'','',0)]
+ (287.323,'ds','tide',.81),
+ (295.055,'aGe','engine',.91),
+ (306.653,'CG','summit',1.0),
+ (314.385,'DGb','flight',.94),
+ (325.983,'AFx','summit',1.0),
+ (337.581,'FrG','thaw',.74),
+ (349.179,'aFs','after',.51),
+ (359.8105,'C','end',.49),
+ (366.3666667,'','',0)]
 MATHEMATICS=[
  (0.,'m','glass',.56),
  (5.35,'dFBsmFgCaBFgmC','lattice',.59),
@@ -221,7 +220,7 @@ def score(mode):
             put(58.36+pos,'pluck',pitch,.46,1.01,-.6 if j<4 else .6)
     else:
         # Four sparse statements become a single run, then resolve at the question.
-        for j,t0 in enumerate((419.7335,423.5995,427.4655,431.3315,435.1975)):
+        for j,t0 in enumerate((342.4135,346.2795,350.1455,354.0115,357.8775)):
             for k,pitch in enumerate(((60,67),(62,67),(60,64,69),(65,69,72,76),(62,67,69,74,79))[j]):
                 put(t0+.08+k*.9/(j+1),'harp',pitch,.49,1.83,-.5+.23*k)
     return sorted(events),cues[-1][0]
