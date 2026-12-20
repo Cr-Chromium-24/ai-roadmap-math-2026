@@ -1,4 +1,4 @@
-"""AI 发展路线图 · 2026.12.16 版。改自 Nyarlathoteppppp/video-claude 549d4cc。
+"""AI 发展路线图 · 2026 年 12 月版。改自 Nyarlathoteppppp/video-claude 549d4cc。
 原版 1943–2026 的绘图、事件与分镜保留在本文件。渲染和封装见根目录 render.py。
 """
 import csv
@@ -585,6 +585,9 @@ def flashes():
         hit = snap(float(ts[i]))
         # Stagger dense news at half-beat intervals so none disappear beneath
         # the six visible rows. The printed date and the source pin stay exact.
+        if WIDE and d=='2026-12-19':
+            # Let the three companion results enter after the BSD close-up.
+            hit=next(b['at'] for b in BEATS if b['label']=='BSD 秩猜想')+BAR+BEAT
         if hit >= 294 and out:
             hit = max(hit, out[-1]["t"] + BEAT / 2)
         out.append(dict(t=hit, year=y, name=name, text=txt, tag=tag,
@@ -903,6 +906,10 @@ def viz_draw(kind, ctx, p, tt, col):
     def line(x0, y0, x1, y1, wdt, a):
         ctx.set_source_rgba(r, g, b, a); ctx.set_line_width(wdt); ctx.move_to(x0, y0); ctx.line_to(x1, y1); ctx.stroke()
     S = VS
+    if kind in ("constellation","elliptic"):
+        from december import inset
+        inset(ctx,kind,S,p,tt)
+        return
     if kind == "beal":
         ctx.select_font_face("DejaVu Serif")
         for j,(src,base,size) in enumerate([("A^x + B^y = C^z", 221, 62), ("x, y, z > 2", 294, 39)]):

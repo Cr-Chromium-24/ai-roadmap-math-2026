@@ -30,7 +30,7 @@ def track(c,t,ov):
     word(c,f'{b+1:02}  /  {len(h.BEATS)}',123,996,22,P,a*.75,LAT,132)
     path(c,[(202,988),(583,988)],P,.33*a,1.4)
     elapsed=t-sum(min(h.BAR,max(0,t-b['at'])) for b in h.BEATS if b.get('feature'))
-    x=202+381*min(1,elapsed/(h.OVERVIEW[0]-2*h.BAR))
+    x=202+381*min(1,elapsed/(h.OVERVIEW[0]-sum(b.get('feature',False) for b in h.BEATS)*h.BAR))
     path(c,[(202,988),(x,988)],G,.88*a,2.4)
     dot(c,x,988,3.2,G,a,.75)
 
@@ -41,10 +41,10 @@ def glow(c,s,x,y,size,a,color='#f3ca78',bold=False,align='left'):
     c.set_source_surface(surface,left,y-base);c.paint_with_alpha(a)
 
 def finale(c,t,cam,ov):
-    from continuation import Y
+    from continuation import Y,TODAY,days
     dt=t-h.OVERVIEW[1]
     a=ease(ov*2-.76)
-    glow(c,'2026.12.16',68,148,92,a,'#fff1d3')
+    glow(c,TODAY.replace('-','.'),68,148,92,a,'#fff1d3')
     path(c,[(72,183),(639,183)],G,.6*a,1.5)
     path(c,[(681,92),(681,998)],P,.25*a,1.)
     for j,(l,r) in enumerate(h.CLOSING):
@@ -58,7 +58,7 @@ def finale(c,t,cam,ov):
     glow(c,'下一次，还要多久？',72,933,54,ease((t-h.QUESTION_T)/.78),'#fff3d6',True)
     chart.final_tags(c,t,cam,ov)
     mid=float(chart.sx(cam,Y('2022-11-30')))
-    for j,(x0,x1,txt) in enumerate([(cam['x_left'],mid-5,'1943 → GPT-3.5   79 年'),(mid+5,cam['x_head'],'GPT-3.5 → 今天   1477 天')]):
+    for j,(x0,x1,txt) in enumerate([(cam['x_left'],mid-5,'1943 → GPT-3.5   79 年'),(mid+5,cam['x_head'],f"GPT-3.5 → 今天   {days('2022-11-30',TODAY)} 天")]):
         alpha=ease((dt-.65*j)/.52)
         path(c,[(x0,968),(x0,977),(x1,977),(x1,968)],G if j else P,.82*alpha,1.8)
         glow(c,txt,(x0+x1)/2,1025,34 if j else 31,alpha,'#ffcf68' if j else '#f1e6cf',bool(j),'center')

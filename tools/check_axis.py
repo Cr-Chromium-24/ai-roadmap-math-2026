@@ -99,11 +99,25 @@ def check_history():
         assert np.all(np.diff(sample)>0)
         assert abs(sample[-1]-b['year'])<1.e-6
     late=[b for b in h.BEATS if b.get('late')]
-    assert len(late)==11 and len(continuation.FLASH)==38
+    assert (len(late),len(continuation.FLASH))==((15,47) if h.WIDE else (11,38))
     assert np.allclose(np.diff([b['at'] for b in late]),[h.BAR*(1+int(b.get('feature',False))) for b in late[:-1]])
     assert np.allclose([b['lead'] for b in late],2*h.BEAT)
-    assert h.OVERVIEW[0]-late[0]['at']<43+2*h.BAR*h.WIDE
-    assert late[-3]['year']==late[-2]['year']
+    assert np.isclose(h.OVERVIEW[0]-late[0]['at'],h.BAR*(len(late)+sum(bool(b.get('feature')) for b in late)))
+    assert hist.END==continuation.TODAY[5:]
+    by_name={b['label']:b['year'] for b in late}
+    assert by_name['沙努尔猜想']==by_name['算术张量几何']
+    if h.WIDE:
+        # Measure the real text baselines at the busiest point of the film.
+        from unittest.mock import patch
+        t=h.OVERVIEW[0]-.1
+        cam=hist.camera(h.story(t),0.,t)
+        with patch.object(hist,'word') as tick,patch.object(h,'text') as tag:
+            canvas=cairo.Context(cairo.RecordingSurface(cairo.CONTENT_COLOR_ALPHA,None))
+            hist.detail(canvas,t,cam)
+            bottom=max(args[3] for args,kw in tick.call_args_list)
+            hist.names(canvas,t,cam,[],{})
+            top=min(args[3]-args[4] for args,kw in tag.call_args_list if args[1] in hist.LABELS.values())
+            assert top-bottom>=12,(top,bottom)
     news=[f for f in h.flashes() if f['t']>=294]
     assert len(news)==len(continuation.FLASH)
     for f in news:

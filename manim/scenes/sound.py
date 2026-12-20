@@ -56,7 +56,9 @@ def master(cues,duration,target,mode):
         for b in h.BEATS:
             if not b.get('feature'):continue
             big=b['major']>500
-            for j,note in enumerate(([220,330,440,554,660,880,1108,1320] if big else [523,659,784,988,1046,1318])):
+            notes=[220,330,440,554,660,880,1108,1320] if big else [523,659,784,988,1046,1318]
+            if b.get('viz')=='elliptic':notes=[392,523,659,784,1046,1318]
+            for j,note in enumerate(notes):
                 pip(b['at']+.77+j*(.31 if big else .385),note,.075,(-1)**j*.39,.96)
             emit(b['at']+h.BAR-0.35,206 if big else 135,3)
         for t in h.CLOSING_TS:pip(t,783,.103,-.22,.52)

@@ -4,11 +4,11 @@ import argparse,hashlib,subprocess as sp,sys,shutil,os
 HERE=Path(__file__).resolve().parent
 titles={'full':('AI-Roadmap','1943-2026','AI 发展路线图 · 1943—2026','星火',10991),
         'math':('AI-Mathematics','2026','AI 数学这一年','临界线',13420)}
-titles['cinema']=(*titles['full'][:-1],11223)
+titles['cinema']=(*titles['full'][:-1],11803)
 def run(*args):
     sp.run([str(x) for x in args],check=True)
 def mix(mode,fx,score,out):
-    # The two picture formats share this exact AAC stream. Trim to sample-exact
+    # Trim to sample-exact
     # duration at 48 kHz. Keep the original stereo sound effects in the foreground.
     total=titles[mode][-1]*1600
     graph=('[0:a:0]aresample=48000,volume=0.54[fx];'

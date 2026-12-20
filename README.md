@@ -1,17 +1,17 @@
 # AI 发展路线图 · 2026 数学专篇
 
-从 1943 年的一颗人工神经元，到 2026 年的算术张量几何。两支影片沿用 [video-claude 第二期](https://github.com/Nyarlathoteppppp/video-claude) 的画面语言，以一条发光的函数曲线串起历史。内容截至 2026 年 12 月 16 日。
+从 1943 年的一颗人工神经元，到 2026 年的 BSD 秩猜想。两支影片沿用 [video-claude 第二期](https://github.com/Nyarlathoteppppp/video-claude) 的画面语言，以一条发光的函数曲线串起历史。《AI 发展路线图》横屏版更新至 2026 年 12 月 20 日。竖屏版与数学专篇保留 12 月 16 日的内容。
 
 ## 八个版本
 
 | 影片与画幅 | 有背景音乐 | 无背景音乐 |
 |---|---|---|
-| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.2/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.2/AI-Roadmap-Horizontal-FX.mp4) |
+| AI 发展路线图 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.20/AI-Roadmap-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.20/AI-Roadmap-Horizontal-FX.mp4) |
 | AI 发展路线图 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Roadmap-Vertical-FX.mp4) |
 | 2026 AI 数学 · 横屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Horizontal-FX.mp4) |
 | 2026 AI 数学 · 竖屏 | [下载配乐版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-Music.mp4) | [下载音效版](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/download/v2026.12.17.1/AI-Mathematics-Vertical-FX.mp4) |
 
-[横屏特写版与校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.2) · [《星火》与《临界线》的配乐工程](music/README.md) · [前一版八支成片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.1)
+[横屏新版与校验文件](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.20) · [《星火》与《临界线》的配乐工程](music/README.md) · [此前的八支成片](https://github.com/Cr-Chromium-24/ai-roadmap-math-2026/releases/tag/v2026.12.17.1)
 
 横屏为 1920 × 1080，竖屏为 1080 × 1920。全部采用 30 fps、H.264 视频、48 kHz 双声道 AAC 和中文章节。本次只更新发展史横屏版，竖屏和数学篇沿用前一版。两种声音版本均有提示音与爆炸音效，无旁白。含短暂强光和闪烁。
 
@@ -19,9 +19,9 @@
 
 ## 一条线，83 年
 
-**AI 发展路线图 · 横屏** · 06:14.10 · 73 章 · 67 个主节点 · [完整时间线及资料](docs/完整版.md)
+**AI 发展路线图 · 横屏** · 06:33.43 · 78 章 · 71 个主节点 · [完整时间线及资料](docs/完整版.md)
 
-![黎曼猜想、算术张量几何、光电爆炸与片尾](docs/AI-Roadmap-16x9.jpg)
+![黎曼猜想、算术张量几何、BSD 秩猜想与片尾](docs/AI-Roadmap-16x9.jpg)
 
 <details>
 <summary>查看上一版竖屏画面 · 06:06.37 · 71 章</summary>
@@ -30,9 +30,17 @@
 
 </details>
 
-第二期原始分镜止于 10 月 18 日。手稿墙之后，11 个主节点各占一小节。横屏在 05:07 和 05:30 为黎曼猜想、算术张量几何各加一小节特写，零点汇聚到临界线，旋转的三维点阵沿三个方向传递光脉冲。片尾合并最后两行，显示「从黎曼猜想，到创造新的数学工具　22 天」。另有 38 条快讯沿用前段的滚动列表。主镜头统一使用左侧事件窗、飞入曲线的图解和回溯弧线。配乐《星火》和提示音按新的画面时间重新编排。
+第二期原始分镜止于 10 月 18 日。手稿墙之后的 15 个主节点各占一小节。另有 47 条快讯在曲线右侧滚动。三个节点各多留一小节特写，配乐《星火》跟随画面切换。
 
-主图保留两次寒冬的回落，在 GPT-3.5 出场前的停顿中拉远。后段为近几年逐渐增加横向空间，右侧加速上升的轨迹由同一组转折点绘制。局部时间轴标出年月日。片尾以 2022 年 11 月 30 日 ChatGPT 上线为基准，计算到 2026 年 12 月 16 日共 1477 天。
+| 时间 | 特写 |
+|---|---|
+| 05:07 | 黎曼猜想，零点汇聚到临界线 |
+| 05:30 | 算术张量几何，旋转的三维点阵沿三个方向传递光脉冲 |
+| 05:53 | BSD 秩猜想，光线描出一条椭圆曲线，八个有理点成对亮起 |
+
+这次增加了 4 个主节点与 9 条快讯。12 月 17 日至 20 日的主线依次为 Claude 生物学假说目录、Sernau 精简数论证明、OpenAI 的 BSD 秩等式证明和 Sutherland 的独立复核。后两项的[四份手稿与复核范围](docs/完整版.md#12-月-17-日至-20-日的进展)附原文链接。
+
+主图保留两次寒冬的回落，在 GPT-3.5 出场前的停顿中拉远。后段为近几年逐渐增加横向空间，右侧加速上升的轨迹由同一组转折点绘制。局部时间轴标出年月日。片尾以 2022 年 11 月 30 日 ChatGPT 上线为基准，计算到 2026 年 12 月 20 日共 1481 天。片尾最后一行保留「从黎曼猜想，到创造新的数学工具　22 天」。
 
 9 月 8 日公开的带外力 NS 解答到 11 月 20 日的黎曼猜想形式化证明公告，隔了 73 天。再过 4 天，欧氏张量几何公开。12 月 12 日公开的算术张量几何把这套方法带入数论，距黎曼公告 22 天。
 
@@ -57,7 +65,7 @@
 
 - [752 份手稿及原文链接](docs/2026-manuscripts.csv) 按 380 组成果整理，含各组的形式化覆盖说明入口。
 - [41 条 Lean 命题与检查结果入口](docs/41-statements.csv) 对应 12 月 7 日 Alpöge 等人公开的陈述。
-- 10 月首次公开 722 份，次日撤回 3 份。当前索引包含后续新增手稿。手稿份数、成果组数和已通过同行评议的论文数各有不同含义。
+- 10 月首次公开 722 份，次日撤回 3 份。数学篇的索引截至 12 月 16 日。12 月 19 日新增的四份手稿使[公开目录](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2)增至 381 组、756 份。手稿份数、成果组数和已通过同行评议的论文数各有不同含义。
 
 ## 从源码渲染
 
@@ -73,7 +81,7 @@ python3 make_editions.py
 |---|---|
 | 1943 年起的事件与原始渲染器 | [ai_history_film.py](manim/scenes/ai_history_film.py) |
 | 发展史曲线、两个视野与时间刻度 | [history_axis.py](manim/scenes/history_axis.py) |
-| 横屏特写 | [closeups.py](manim/scenes/closeups.py) |
+| 横屏特写 | [closeups.py](manim/scenes/closeups.py) 与 [december.py](manim/scenes/december.py) |
 | 追加新闻、片尾、节点和强度 | [continuation.py](manim/scenes/continuation.py) |
 | 数学篇逐条文案与强度 | [math_2026.psv](ai_history/math_2026.psv) |
 | 数学篇曲线和特写 | [mathematics.py](manim/scenes/mathematics.py) 与 [motifs.py](manim/scenes/motifs.py) |

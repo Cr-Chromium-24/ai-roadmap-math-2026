@@ -88,6 +88,11 @@ def overlay(s,t,bt):
         x=cos(a);y=sin(a)
         dr=1+9*ease((dt-2.8)/.66)
         path(c,[(1330+x*d,520+y*d),(1330+x*(d+dr),520+y*(d+dr))],col,.56,w)
+    if bt["label"]=="BSD 秩猜想":
+        from december import bsd
+        bsd(c,dt)
+        c.pop_group_to_source();c.paint_with_alpha(fade)
+        return
     (tensor if big else critical)(c,dt-.32)
     nova(c,1330,520,dt-3.52,560 if big else 395,721 if big else 661)
     a=ease((dt-.48)/.42)

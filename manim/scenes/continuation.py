@@ -4,7 +4,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 import ai_history_film as h
 Y=h.date_to_year
-TODAY='2026-12-16'
+TODAY='2026-12-20' if h.WIDE else '2026-12-16'
 BASE=287.323
 B=h.BAR
 def days(a,b):return (date.fromisoformat(b)-date.fromisoformat(a)).days
@@ -89,6 +89,31 @@ FLASH=[
     ('12-15', '陶哲轩解读证明', '5 页反例扩写为 35 页', '数学', 'tao'),
 ]
 
+if h.WIDE:
+    BEATS.extend([
+        event('12-17','Claude Conjectures','科学假说目录 · 2026.12','Anthropic 公开数百条由 Claude 协助提出的生物学假说',
+              '这些线索还需要实验验证','科学','cc17',viz='constellation',lift=85),
+        event('12-18','精简形式化证明','证明的另一种写法 · 2026.12','Sernau 把多项数论证明改写成更短的 Lean 版本',
+              '其中 287 条定理通过独立机器检查','数学','rewrite18',viz='extra:proof',lift=106,
+              echo=[(Y('2026-12-12'),'沙努尔猜想')]),
+        event('12-19','BSD 秩猜想','BSD 秩猜想 · 2026.12','OpenAI 发布有理数域上椭圆曲线的 BSD 秩等式证明',
+              '千禧年难题的秩版本。一般情形下的首项系数仍待确定','千禧年难题','bundle19,scope19,claybsd',viz='elliptic',major=373,
+              echo=[(Y('2026-09-08'),'千禧年难题'),(Y('2026-11-20'),'黎曼猜想')]),
+        event('12-20','独立复核','独立复核 · 截至 12 月 20 日','MIT 的 Sutherland 复核同批五组形式化命题，40 项检查全部通过',
+              '机器检查与同行评议、授奖分开进行','数学','mit20,scope19',readout=('40 / 40','通过的检查数 / 总检查数'),lift=92),
+    ])
+    FLASH.extend([
+        ('12-16','Gemini Titanium','面向网络防御','模型','titanium'),
+        ('12-16','Gemini Live 系列','边听边说，实时看画面',None,'google'),
+        ('12-18','Gemini Helium','支持百万词元上下文',None,'google'),
+        ('12-18','GPT-Live-1.2','可边看边听边回答',None,'live18'),
+        ('12-18','AI 研究中的监督','追踪智能体决策','研究','oversight'),
+        ('12-19','椭圆曲线的黎曼假设','同批手稿涉及对称幂','数学','bundle19,scope19'),
+        ('12-19','泰特猜想','正特征下的除子情形','数学','bundle19,scope19'),
+        ('12-19','函数域上的 BSD','完整公式与有限性','数学','scope19'),
+        ('12-20','Lean 内核挑战','部分任务提速约千倍','数学','sair20'),
+    ])
+
 def install():
     if h.BEATS[-1].get('late'):return
     previous=h.data()
@@ -112,7 +137,7 @@ def install():
         h.BEATS[-1]['close']=bt['open']
         h.BEATS.append(bt)
         h.KEYS.append((at,ty))
-        if h.WIDE and bt['label'] in ('黎曼猜想','算术张量几何'):
+        if h.WIDE and bt['label'] in ('黎曼猜想','算术张量几何','BSD 秩猜想'):
             extra+=1
             bt['feature']=True
             h.KEYS.append((at+B,ty))

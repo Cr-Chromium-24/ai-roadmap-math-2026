@@ -7,10 +7,11 @@ from motifs import CJK,LAT,P,B,G,dot,path,word,ease
 import ai_history_film as h
 
 Y=h.date_to_year
+END='12-20' if h.WIDE else '12-16'
 # The early decades are almost linear. The scale opens gradually near the
 # present. All markers, guides, echo paths and the two braces use this mapping.
 YEARS=[1943,1960,1980,2000,2010,2015,2020,2023,2024,2025,2026,
-       Y('2026-05-20'),Y('2026-09-08'),Y('2026-11-20'),Y('2026-12-04'),Y('2026-12-16')]
+       Y('2026-05-20'),Y('2026-09-08'),Y('2026-11-20'),Y('2026-12-04'),Y('2026-'+END)]
 DIST=[0.,.124,.268,.412,.49,.538,.597,.661,.697,.74,.798,.829,.862,.920,.955,1.]
 project=PchipInterpolator(YEARS,DIST)
 # Dense inverse for even screen sampling, including the last four calendar days.
@@ -59,7 +60,7 @@ def ruler_ticks(cam):
         if x>cam['x_head']+.01:continue
         a=1 if year<=2023 else ease((cam['x_head']-x+8)/30)
         if year==TICKS[-1]:a=ease((cam['reveal']-.80)/.2)
-        yield x, str(year) if year<2027 and year==int(year) else '12.16', a
+        yield x, str(year) if year<2027 and year==int(year) else END.replace('-','.'), a
 
 def ground(c,cam,xs,ys,alpha):
     y=cam['y_base']+78
@@ -107,8 +108,9 @@ def detail(c,t,cam):
         a=ease((T-2026)/.034)*(1-ease((T-Y('2026-10-06'))/.033))
     else:
         lo,hi=Y('2026-10-18'),h.STORY_END
-        marks=[(Y('2026-'+d),d.replace('-','.')) for d in ('10-18','11-01','11-15','12-01','12-16')]
+        marks=[(Y('2026-'+d),d.replace('-','.')) for d in ('10-18','11-01','11-15','12-01',END)]
         caption='2026 年 10 月 — 12 月'
+        if h.WIDE:y=253  # Reserve space for the top milestone under the December ticks.
         a=ease((t-293.2)/.72)
     a*=alpha
     if a<=.001:return
@@ -169,6 +171,8 @@ LABELS={'奥数金牌水平':'奥数金牌','单位距离反例':'单位距离�
         '数学手稿':'722 篇手稿','黎曼猜想':'黎曼猜想','欧氏张量几何':'欧氏张量几何',
         '奇异四维球面':'奇异四维球面','算术张量几何':'算术张量几何','沙努尔猜想':'沙努尔猜想','比尔猜想':'比尔猜想'}
 
+if h.WIDE:LABELS['BSD 秩猜想']='BSD 秩猜想'
+
 def final_tags(c,t,cam,ov):
     early=[(1943.95,'1943','神经元'),(1950.8,'1950','图灵测试'),(1956.6,'1956','达特茅斯'),
            (1975,'1974','第一次寒冬'),(1986.78,'1986','反向传播'),(1987.2,'1987','第二次寒冬'),
@@ -189,13 +193,13 @@ def final_tags(c,t,cam,ov):
         word(c,name,tx,yy,24,P,a,CJK,134)
     top=[(b['year'],'25.07' if b['year']<2026 else h.date_label(b['year']).strftime('%m.%d'),
           LABELS[b['label']]) for b in h.BEATS if b['label'] in LABELS]
-    top.append((h.STORY_END,'12.16','今天'))
+    top.append((h.STORY_END,END.replace('-','.'),'今天'))
     for j,(year,stamp,name) in enumerate(top):
         a=ov*ease((t-h.OVERVIEW[0]-3.43-j*.12)/.58)
         if not a:continue
         x=float(sx(cam,year));y=float(line_y(cam,year))
-        tx,yy=(1530+j*22,542-j*43) if h.WIDE else ([744,775,802,825,845,862,879,892,905,920,930][j],992-j*59)
-        col=G if name in ['黎曼猜想','欧氏张量几何','算术张量几何','沙努尔猜想'] else P
+        tx,yy=(1530+j*20,566-j*42) if h.WIDE else ([744,775,802,825,845,862,879,892,905,920,930][j],992-j*59)
+        col=G if name in ['BSD 秩猜想','黎曼猜想','欧氏张量几何','算术张量几何','沙努尔猜想'] else P
         path(c,[(x-3,y-3),(tx+20,yy-9),(tx+7,yy-9)],col,.59*a,1.35)
         ext=h.text(c,name,tx,yy,25 if h.WIDE else 26,col,a,bold=col==G,align='right')
         h.text(c,stamp,tx-11-ext.x_advance,yy,23,G,.92*a,font=h.LATIN,align='right')

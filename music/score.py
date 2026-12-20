@@ -54,10 +54,12 @@ CINEMA=[row for row in HISTORY if row[0]<306]+[
  (306.653,'CsG','summit',1.0),
  (318.251,'DGb','flight',.94),
  (329.849,'ADFx','summit',1.0),
- (345.313,'FrG','thaw',.74),
- (356.911,'aFs','after',.51),
- (367.5425,'C','end',.49),
- (11223/30,'','',0)]
+ (345.313,'dG','engine',.82),
+ (353.045,'CFs','summit',1.0),
+ (364.643,'FrG','thaw',.74),
+ (376.241,'aFs','after',.51),
+ (386.8725,'C','end',.49),
+ (11803/30,'','',0)]
 MATHEMATICS=[
  (0.,'m','glass',.56),
  (5.35,'dFBsmFgCaBFgmC','lattice',.59),
@@ -228,7 +230,8 @@ def score(mode):
             put(58.36+pos,'pluck',pitch,.46,1.01,-.6 if j<4 else .6)
     else:
         # Four sparse statements become a single run, then resolve at the question.
+        ending_delay=cues[-2][0]-HISTORY[-2][0]
         for j,t0 in enumerate((342.4135,346.2795,350.1455,354.0115,357.8775)):
             for k,pitch in enumerate(((60,67),(62,67),(60,64,69),(65,69,72,76),(62,67,69,74,79))[j]):
-                put(t0+(7.732 if mode=='cinema' else 0)+.08+k*.9/(j+1),'harp',pitch,.49,1.83,-.5+.23*k)
+                put(t0+ending_delay+.08+k*.9/(j+1),'harp',pitch,.49,1.83,-.5+.23*k)
     return sorted(events),cues[-1][0]

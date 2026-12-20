@@ -10,14 +10,21 @@ import chapters,continuation as co,mathematics as m
 co.install()
 h=co.h
 def check():
-    assert h.clock_str(h.story(h.DURATION-1))[0]=='2026.12.16'
-    assert co.days('2022-11-30',co.TODAY)==1477
+    assert h.clock_str(h.story(h.DURATION-1))[0]==co.TODAY.replace('-','.')
+    assert co.days('2022-11-30',co.TODAY)==(1481 if h.WIDE else 1477)
     if h.WIDE:
+        from december import POINTS
+        assert len(set(POINTS))==8 and all(y*y==x**3-4*x+4 for x,y in POINTS)
         assert len(h.CLOSING)==8 and h.CLOSING[-1]==('从黎曼猜想，到创造新的数学工具','22 天')
-        assert [b['label'] for b in h.BEATS if b.get('feature')]==['黎曼猜想','算术张量几何']
+        assert [b['label'] for b in h.BEATS if b.get('feature')]==['黎曼猜想','算术张量几何','BSD 秩猜想']
     else:
         assert [rhs for lhs,rhs in h.CLOSING[-4:]]==['111 天','73 天','4 天','22 天']
-    assert len(h.BEATS)==67, len(h.BEATS)
+    assert len(h.BEATS)==(71 if h.WIDE else 67), len(h.BEATS)
+    for b in co.BEATS:
+        assert chapters.links(b['ref'])
+        assert '2026-'+b['day']<=co.TODAY
+    for d,_,_,_,key in co.FLASH:
+        assert chapters.links(key) and '2026-'+d<=co.TODAY
     for mode in ('math','full'):
         key="cinema" if mode=="full" and h.WIDE else mode
         notes,total=score(key)
@@ -56,6 +63,10 @@ def check():
         assert a['codec_name']=='aac' and a['channels']==2
         assert int(v['nb_frames'])==round(dur*30) and abs(float(a['duration'])-dur)<.002
         assert len(report['chapters'])==len(ev)
+        if mode=='full':
+            date=sp.check_output(['ffprobe','-v','error','-show_entries','format_tags=date',
+                '-of','default=nw=1:nk=1',path],text=True).strip()
+            assert date==co.TODAY,date
         for ch,(t,name) in zip(report['chapters'],ev):
             assert abs(float(ch['start_time'])-t)<.002 and ch['tags']['title']==name
         print(path,v['nb_frames'],'frames,',len(ev),'chapters')
